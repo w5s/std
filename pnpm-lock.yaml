@@ -229,8 +229,8 @@ importers:
         specifier: 3.1.44
         version: 3.1.44(typescript@6.0.3)
       '@w5s/tsdown-config':
-        specifier: 1.18.1
-        version: 1.18.1(tsdown@0.23.7(typescript@6.0.3))
+        specifier: 1.19.0
+        version: 1.19.0(tsdown@0.23.7(typescript@6.0.3))
       cspell:
         specifier: 10.5.2
         version: 10.5.2
@@ -4223,8 +4223,8 @@ packages:
       typescript:
         optional: true
 
-  '@w5s/tsdown-config@1.18.1':
-    resolution: {integrity: sha512-M7Or5q0RRIK30EWqTjn9+lstZXu45R0MXHIEEAKYbdOYyaZbPjFpG2WY2eaf+M8M1PfTTC590nBW3m2Phmbt+A==}
+  '@w5s/tsdown-config@1.19.0':
+    resolution: {integrity: sha512-ckhpjBY2TxZXLvGzhH88MauKSeBZVcRAlOrkRVRMz3ljekPsOLqjfchchFg33lwM8U3Mo2tCDBouC/NCL4XTiA==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       tsdown: 0.x
@@ -14859,7 +14859,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@w5s/tsdown-config@1.18.1(tsdown@0.23.7(typescript@6.0.3))':
+  '@w5s/tsdown-config@1.19.0(tsdown@0.23.7(typescript@6.0.3))':
     optionalDependencies:
       tsdown: 0.23.7(typescript@6.0.3)
 
