@@ -226,8 +226,8 @@ importers:
         specifier: 1.8.0
         version: 1.8.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(lefthook@2.3.1)
       '@w5s/tsconfig':
-        specifier: 3.2.0
-        version: 3.2.0(typescript@6.0.3)
+        specifier: 3.2.1
+        version: 3.2.1(typescript@6.0.3)
       '@w5s/tsdown-config':
         specifier: 1.19.0
         version: 1.19.0(tsdown@0.23.8(typescript@6.0.3))
@@ -4314,8 +4314,8 @@ packages:
       prettier:
         optional: true
 
-  '@w5s/tsconfig@3.2.0':
-    resolution: {integrity: sha512-TgX2KyvYGKVJ2XXFD9EO5OKLF+y+D0B45Sf2y/inYj4oA7MgLEvqAaGQNN7jYnmKdMCv2na7WTrS3g2QVHp5pg==}
+  '@w5s/tsconfig@3.2.1':
+    resolution: {integrity: sha512-IKjYKzV9sHM1q20owdfgv4GMHyWKmu72l4efV+3X9y6+O7mcJ6lWqYddzSpWthqN4tdDqCPbmrLs6G8KeXZa+Q==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       typescript: '>=5.x'
@@ -14950,7 +14950,7 @@ snapshots:
 
   '@w5s/prettier-config@3.30.1': {}
 
-  '@w5s/tsconfig@3.2.0(typescript@6.0.3)':
+  '@w5s/tsconfig@3.2.1(typescript@6.0.3)':
     optionalDependencies:
       typescript: 6.0.3
 
