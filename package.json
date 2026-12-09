@@ -53,6 +53,8 @@
     "@w5s/eslint-config": "7.3.2",
     "@w5s/git-worktree-manager": "1.2.1",
     "@w5s/lefthook-config": "1.8.0",
+    "@w5s/managed-script": "1.0.0-alpha.7",
+    "@w5s/managed-script-config": "1.0.0-alpha.8",
     "@w5s/tsconfig": "3.2.1",
     "@w5s/tsdown-config": "1.19.0",
     "cspell": "10.7.0",
