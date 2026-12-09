@@ -25,7 +25,7 @@
     "lint": "turbo run lint lint:root",
     "lint:root": "eslint . --ignore-pattern='apps/*/**' --ignore-pattern='packages/*/**'",
     "mrm": "npm exec --package=@w5s/mrm-preset@latest --package=mrm -- mrm --preset @w5s/mrm-preset",
-    "prepare": "pnpm run \"/^prepare\\/.*/\"",
+    "prepare": "managed-script",
     "prepare/packages": "turbo run prepare",
     "release": "[ -n \"${CI:-}\" ] && npx lerna publish --yes || npx lerna publish",
     "rescue": "git clean -fdx;pnpm install",
@@ -35,6 +35,23 @@
     "test": "turbo run test",
     "typecheck": "turbo run typecheck typecheck:root",
     "validate": "turbo run build lint test typecheck size-limit"
+  },
+  "managed-script": {
+    "extends": ["@w5s/managed-script-config"],
+    "scripts": {
+      "build/tsc": "pnpm exec tsc -b tsconfig.build.json",
+      "clean/tsc": "rm -rf dist",
+      "docs": "node '../../markdown.mjs'",
+      "format/src": "pnpm exec eslint . --fix",
+      "lint/src": "pnpm exec eslint .",
+      "prepublishOnly": "npm run clean;npm run build",
+      "size-limit": "pnpm exec size-limit",
+      "spellcheck": "pnpm exec cspell --no-progress '**'",
+      "test/src": "pnpm exec vitest run",
+      "tsc": "pnpm exec tsc",
+      "typecheck": "pnpm exec tsc --noEmit -p tsconfig.build.json",
+      "validate": "npm run lint && npm run build && npm run test"
+    }
   },
   "commitlint": {
     "extends": [

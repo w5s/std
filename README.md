@@ -1,5 +1,13 @@
 # Standard module
 
+## Workspace scripts
+
+Common package scripts are configured in the root `package.json` under `managed-script`.
+Package-specific commands remain in their package's `scripts` section. The shared
+preset's grouped commands require Node 22.18 or later. Passing arguments through the
+`managed-script` shorthand is not currently supported.
+Run scripts as usual, for example `pnpm --filter @w5s/shadow-storage run test`.
+
 ## Packages
 
 <!-- AUTO-GENERATED-CONTENT:START (SUBPACKAGE_LIST:verbose=true) -->
