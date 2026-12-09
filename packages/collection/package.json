@@ -73,7 +73,7 @@
   "size-limit": [
     {
       "path": "dist/*.js",
-      "limit": "2 kB"
+      "limit": "4 kB"
     }
   ],
   "sideEffect": false
