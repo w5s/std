@@ -2,6 +2,7 @@ import { defineConfig } from '@w5s/eslint-config';
 
 export default await defineConfig({
   ignores: [
+    '.make/',
     '**/build',
     '**/dist',
   ],
