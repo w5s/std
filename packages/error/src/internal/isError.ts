@@ -3,6 +3,7 @@ const hasStructuredClone = structuredClone !== undefined;
 /**
  * Check if the provided value is an Error object.
  *
+ * @internal
  * @example
  * ```ts
  * isError(new Error('Test Error')); // true
@@ -15,6 +16,6 @@ const hasStructuredClone = structuredClone !== undefined;
  * @param anyValue The value to check.
  * @returns true if the value is an Error object, false otherwise.
  */
-export function isError(anyValue: unknown): anyValue is Error {
+export const isError: typeof Error.isError = function isError(anyValue: unknown): anyValue is Error {
   return anyValue instanceof Error ? true : hasStructuredClone ? structuredClone(anyValue) instanceof Error : false;
-}
+};

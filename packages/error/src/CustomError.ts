@@ -4,7 +4,7 @@
 /* eslint-disable ts/no-shadow */
 
 import { asString } from './CustomError/asString.js';
-import { isError } from './isError.js';
+import { isError } from './internal/isError.js';
 
 /**
  * A Standard extendable error type
