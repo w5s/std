@@ -16,6 +16,5 @@ export function dispose(resource: AsyncDisposable | Disposable): Task<void, neve
   return taskFrom(({ resolve }) =>
     Symbol.asyncDispose in resource
       ? resource[Symbol.asyncDispose]().then(resolve)
-      : resolve(resource[Symbol.dispose]()),
-  );
+      : resolve(resource[Symbol.dispose]()));
 }

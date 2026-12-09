@@ -117,8 +117,7 @@ export namespace Slack {
           : result.value.ok === false
             ? Err(new Error({ message: 'Slack Error!', slackErrorCode: result.value.error }))
             : Err(new CodecError({ input: result.value, message: 'Decode Error!' }))
-        : result,
-    );
+        : result);
     return requestParsed;
   }
 

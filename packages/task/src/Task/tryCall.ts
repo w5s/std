@@ -38,6 +38,5 @@ export function tryCall<Value, Error = never>(
             const awaitableError = onError(error);
             return isPromiseLike(awaitableError) ? awaitableError.then(reject) : reject(awaitableError);
           },
-    ),
-  );
+    ));
 }

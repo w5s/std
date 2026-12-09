@@ -32,6 +32,5 @@ export function mapResult<ValueFrom, ErrorFrom, ValueTo, ErrorTo>(
       canceler: parameters.canceler,
       reject: (error_) => complete(parameters, mapFn(error(error_))),
       resolve: (value) => complete(parameters, mapFn(ok(value))),
-    }),
-  );
+    }));
 }

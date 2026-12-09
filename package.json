@@ -50,7 +50,7 @@
     "@w5s/commitlint-config": "3.33.0",
     "@w5s/conventional-changelog": "3.35.0",
     "@w5s/cspell-config": "3.34.1",
-    "@w5s/eslint-config": "7.2.0",
+    "@w5s/eslint-config": "7.3.2",
     "@w5s/git-worktree-manager": "1.2.1",
     "@w5s/lefthook-config": "1.8.0",
     "@w5s/tsconfig": "3.2.1",

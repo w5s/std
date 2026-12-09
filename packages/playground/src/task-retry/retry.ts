@@ -106,8 +106,7 @@ export const RetryPolicy = {
     return (state: RetryState) => {
       const allTask = taskAll([left(state), right(state)]);
       return taskMap(allTask, ([leftResult, rightResult]) =>
-        leftResult == null || rightResult == null ? undefined : (Math.max(leftResult, rightResult) as TimeDuration),
-      );
+        leftResult == null || rightResult == null ? undefined : (Math.max(leftResult, rightResult) as TimeDuration));
     };
   },
 
@@ -132,8 +131,7 @@ export const RetryPolicy = {
             retryCumulativeDelay: (state.retryCumulativeDelay + retryPreviousDelay) as TimeDuration,
             retryIndex: (state.retryIndex + 1) as Int,
             retryPreviousDelay,
-          }),
-    );
+          }));
   },
 
   /**
@@ -151,8 +149,7 @@ export const RetryPolicy = {
    */
   applyAndDelay(policy: RetryPolicy, state: RetryState): Task<Option<RetryState>, never> {
     return taskThenRun(RetryPolicy.apply(policy, state), (nextStatus) =>
-      timeDelay(nextStatus?.retryPreviousDelay ?? (0 as TimeDuration)),
-    );
+      timeDelay(nextStatus?.retryPreviousDelay ?? (0 as TimeDuration)));
   },
 
   /**
@@ -301,12 +298,9 @@ export function retry<Value, Error>(
                 retryResult.value == null ? policy : RetryPolicy.andThen(policy, () => retryResult.value);
               const applyTask = RetryPolicy.applyAndDelay(policyTask, state);
               const continueTask = taskThen(applyTask, (appliedStatus) =>
-                appliedStatus == null ? taskFromResult(result) : go(appliedStatus),
-              );
+                appliedStatus == null ? taskFromResult(result) : go(appliedStatus));
               return continueTask;
-            })(),
-      ),
-    );
+            })()));
 
   return go(initialState);
 }

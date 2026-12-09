@@ -26,8 +26,7 @@ export class Scheduler {
         : {
             ...state,
             running: true,
-          },
-    );
+          });
   }
 
   spawn<T>(callback: FiberCallback<T>): FiberResult<T> {
@@ -50,8 +49,7 @@ export class Scheduler {
             ...state,
             running: false,
           }
-        : state,
-    );
+        : state);
   }
 
   terminate(id: FiberId): boolean {

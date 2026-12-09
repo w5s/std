@@ -49,15 +49,13 @@ describe('tryCall', () => {
           (_) => {
             throw new Error(`${(_ as Error).message}_ext`);
           },
-        ),
-      ).toThrow(new Error(`MockError_ext`));
+        )).toThrow(new Error(`MockError_ext`));
     });
     it('forwards error if no onError', () => {
       expect(() =>
         tryCall(() => {
           throw anyError;
-        }, undefined),
-      ).toThrow(anyError);
+        }, undefined)).toThrow(anyError);
     });
   });
 });
