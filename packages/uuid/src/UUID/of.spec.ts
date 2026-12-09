@@ -13,7 +13,6 @@ describe(of, () => {
   it.each([undefined, null, [], '', 'non uuid'])('should throw TypeError when invalid value is passed', (value) => {
     expect(() =>
       // @ts-expect-error test it anyway
-      of(value),
-    ).toThrow();
+      of(value)).toThrow();
   });
 });

@@ -43,8 +43,7 @@ export function sendWith(domain: LogRecord['domain']): LogSendFunction {
             ...parameters,
           };
           return handle(initialRecord);
-        }),
-      ),
+        })),
     {
       logDomain: domain,
     },

@@ -27,6 +27,5 @@ export function andThen<ValueFrom, ErrorFrom, ValueTo, ErrorTo>(
       canceler: parameters.canceler,
       reject: parameters.reject,
       resolve: (value) => unsafeCall(fn(value), parameters),
-    }),
-  );
+    }));
 }

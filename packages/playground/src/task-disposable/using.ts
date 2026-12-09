@@ -37,8 +37,7 @@ export function using<Value extends AsyncDisposable | Disposable, Error, ToValue
     taskMap(thenFn(disposables), (returnValue) => ({
       disposables,
       returnValue,
-    })),
-  );
+    })));
   const disposed = taskAndRun(state, disposeAll);
   return taskMap(disposed, ({ returnValue }) => returnValue);
 }

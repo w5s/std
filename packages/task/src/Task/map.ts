@@ -20,6 +20,5 @@ export function map<ValueFrom, ErrorFrom, ValueTo>(
   fn: (value: ValueFrom) => ValueTo,
 ): Task<ValueTo, ErrorFrom> {
   return from(({ canceler, reject, resolve }) =>
-    unsafeCall(self, { canceler, reject, resolve: (value) => resolve(fn(value)) }),
-  );
+    unsafeCall(self, { canceler, reject, resolve: (value) => resolve(fn(value)) }));
 }

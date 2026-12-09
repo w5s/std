@@ -97,8 +97,7 @@ export const ResponseParser = {
           mapResult(parser(response), (result) =>
             result.ok
               ? mapError(decode(CodecModule, result.value), (error) => new HTTPError.ParserError({ cause: error }))
-              : result,
-          );
+              : result);
   },
 
   /**

@@ -27,6 +27,5 @@ export function orElse<ValueFrom, ErrorFrom, ValueTo, ErrorTo>(
       canceler: parameters.canceler,
       reject: (error) => unsafeCall(fn(error), parameters),
       resolve: parameters.resolve,
-    }),
-  );
+    }));
 }

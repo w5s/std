@@ -21,7 +21,8 @@ export async function startAll<
   AppContext extends object,
   const Initializers extends ReadonlyArray<
   | (() => Awaitable<Initializer<AppContext>>)
-  | (() => Awaitable<{ default: Initializer<AppContext> }>)>,
+  | (() => Awaitable<{ default: Initializer<AppContext> }>)
+  >,
 >(
   appContext: AppContext,
   initializers: Initializers,

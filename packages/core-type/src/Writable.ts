@@ -26,7 +26,7 @@ export type Writable<T> =
       // : T extends ReadonlyArray<unknown>
       // Handle array
       : T extends readonly [] ? []
-        : T extends readonly [...infer U, infer V] ? [...U, V]
-          : T extends readonly [infer U, ...infer V] ? [U, ...V]
-            : T extends ReadonlyArray<infer U> ? Array<U>
-              : WritableKeys<T, keyof T>;
+      : T extends readonly [...infer U, infer V] ? [...U, V]
+      : T extends readonly [infer U, ...infer V] ? [U, ...V]
+      : T extends ReadonlyArray<infer U> ? Array<U>
+      : WritableKeys<T, keyof T>;

@@ -29,8 +29,7 @@ describe(readFile, () => {
           aborted = true;
           resolve('');
         });
-      }),
-    );
+      }));
 
     const canceler = new TaskCanceler();
     const task = readFile(FilePath('myPath'));
