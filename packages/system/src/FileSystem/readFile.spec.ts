@@ -4,14 +4,14 @@ import { withTask } from '@w5s/task/Testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { FilePath } from '../FilePath.js';
-import { Internal } from '../Internal.js';
+import { NodeFS } from '../internal/NodeFS.js';
 import { readFile } from './readFile.js';
 
 describe(readFile, () => {
   const expectTask = withTask(expect);
 
   it('should call fs.promises.readFile', async () => {
-    const readFileMocked = vi.spyOn(Internal.FS, 'readFile').mockImplementation(async () => 'content');
+    const readFileMocked = vi.spyOn(NodeFS, 'readFile').mockImplementation(async () => 'content');
     const args = [FilePath('myPath'), { encoding: 'utf8' }] as const;
     const task = readFile(...args);
     await expectTask(task).toResolveAsync('content');
@@ -23,7 +23,7 @@ describe(readFile, () => {
 
   it('should be cancelable', async () => {
     let aborted = false;
-    vi.spyOn(Internal.FS, 'readFile').mockImplementation((_file: any, options: any) =>
+    vi.spyOn(NodeFS, 'readFile').mockImplementation((_file: any, options: any) =>
       new Promise((resolve) => {
         options.signal.addEventListener('abort', () => {
           aborted = true;

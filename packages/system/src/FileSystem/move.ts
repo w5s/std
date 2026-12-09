@@ -2,7 +2,8 @@ import type { Task } from '@w5s/task/Task';
 
 import { FileError } from '../FileError.js';
 import { FilePath } from '../FilePath.js';
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Move a `source` file or directory to `destination`
@@ -21,7 +22,7 @@ export function move(source: FilePath, destination: FilePath, options?: move.Opt
 }
 
 export async function moveAsync(source: FilePath, destination: FilePath, options?: move.Options): Promise<void> {
-  const sourceStatus = await Internal.FS.stat(source);
+  const sourceStatus = await NodeFS.stat(source);
   if (sourceStatus.isDirectory() && FilePath.isParentOf(source, destination)) {
     // eslint-disable-next-line ts/only-throw-error
     throw subdirectoryError(source, destination);
@@ -29,14 +30,14 @@ export async function moveAsync(source: FilePath, destination: FilePath, options
   const existResult = await existsAsync(destination);
   if (existResult) {
     if (options?.overwrite === true) {
-      await Internal.FS.rm(destination, { recursive: true });
+      await NodeFS.rm(destination, { recursive: true });
     } else {
       // eslint-disable-next-line ts/only-throw-error
       throw alreadyExistError(destination);
     }
   }
 
-  await Internal.FS.rename(source, destination);
+  await NodeFS.rename(source, destination);
 }
 export namespace move {
   export interface Options {
@@ -60,7 +61,7 @@ function alreadyExistError(destination: FilePath) {
 
 async function existsAsync(filePath: FilePath): Promise<boolean> {
   try {
-    await Internal.FS.access(filePath, Internal.FS.F_OK);
+    await NodeFS.access(filePath, NodeFS.F_OK);
     return true;
   } catch {
     return false;

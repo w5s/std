@@ -1,7 +1,7 @@
 import * as fs from 'node:fs';
 
 import type { FilePath } from '../FilePath.js';
-import type { ErrnoException } from '../Internal.js';
+import type { ErrnoException } from '../internal/ErrnoException.js';
 // import * as url from 'node:url';
 
 export const anyPath = 'anyPath' as FilePath;

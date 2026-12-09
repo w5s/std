@@ -3,7 +3,8 @@ import type { Task } from '@w5s/task/Task';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Reads the contents of the symbolic link referred to by path.
@@ -17,5 +18,5 @@ import { errnoTask, Internal } from '../Internal.js';
  * @param destination The path to the symbolic link.
  */
 export function createSymbolicLink(source: FilePath, destination: FilePath): Task<void, FileError> {
-  return errnoTask(Internal.FS.symlink)(source, destination);
+  return errnoTask(NodeFS.symlink)(source, destination);
 }

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { anyErrnoException } from './_test/config.js';
 import { FilePath } from './FilePath.js';
-import { errnoExceptionHandler } from './Internal.js';
+import { errnoExceptionHandler } from './internal/errnoExceptionHandler.js';
 import { Process } from './Process.js';
 
 describe('Process', () => {

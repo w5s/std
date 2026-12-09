@@ -2,7 +2,7 @@ import { withTask } from '@w5s/task/Testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { FilePath } from '../FilePath.js';
-import { Internal } from '../Internal.js';
+import { NodeFS } from '../internal/NodeFS.js';
 import { listDirectory } from './listDirectory.js';
 
 describe(listDirectory, () => {
@@ -10,7 +10,7 @@ describe(listDirectory, () => {
 
   it('should call fs.promises.readdir', async () => {
     const readdirMocked = vi
-      .spyOn(Internal.FS, 'readdir')
+      .spyOn(NodeFS, 'readdir')
       .mockImplementation(() => Promise.resolve(['file1', 'file2'] as any));
     const args = [FilePath('anyPath'), 'utf8'] as const;
     const task = listDirectory(...args);

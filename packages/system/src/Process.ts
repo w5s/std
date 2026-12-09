@@ -5,7 +5,7 @@ import { from as taskFrom } from '@w5s/task/Task/from';
 import type { FileError } from './FileError.js';
 import type { FilePath } from './FilePath.js';
 
-import { errnoTaskSync } from './Internal.js';
+import { errnoTaskSync } from './internal/errnoTaskSync.js';
 
 /**
  * @namespace

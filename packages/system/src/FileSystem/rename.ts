@@ -3,7 +3,8 @@ import type { Task } from '@w5s/task/Task';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Renames `oldPath` to `newPath`.
@@ -17,5 +18,5 @@ import { errnoTask, Internal } from '../Internal.js';
  * @param newPath The path to the new file.
  */
 export function rename(oldPath: FilePath, newPath: FilePath): Task<void, FileError> {
-  return errnoTask(Internal.FS.rename)(oldPath, newPath);
+  return errnoTask(NodeFS.rename)(oldPath, newPath);
 }

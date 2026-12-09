@@ -4,14 +4,14 @@ import { withTask } from '@w5s/task/Testing';
 import { describe, expect, it, vi } from 'vitest';
 
 import { FilePath } from '../FilePath.js';
-import { Internal } from '../Internal.js';
+import { NodeFS } from '../internal/NodeFS.js';
 import { writeFile } from './writeFile.js';
 
 describe(writeFile, () => {
   const expectTask = withTask(expect);
 
   it('should call fs.promises.writeFile', async () => {
-    const writeFileMocked = vi.spyOn(Internal.FS, 'writeFile').mockImplementation(() => Promise.resolve(undefined));
+    const writeFileMocked = vi.spyOn(NodeFS, 'writeFile').mockImplementation(() => Promise.resolve(undefined));
     const args = [FilePath('oldPath'), '', { encoding: 'utf8' }] as const;
     const task = writeFile(...args);
     await expectTask(task).toResolveAsync(undefined);
@@ -23,7 +23,7 @@ describe(writeFile, () => {
   });
   it('should be cancelable', async () => {
     let fileContent = '';
-    vi.spyOn(Internal.FS, 'writeFile').mockImplementation(async (_file, content: any, options: any) => {
+    vi.spyOn(NodeFS, 'writeFile').mockImplementation(async (_file, content: any, options: any) => {
       for (const contentChar of content) {
         if (options.signal.aborted) {
           return;

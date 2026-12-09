@@ -3,7 +3,9 @@ import type { Task } from '@w5s/task/Task';
 
 import { FileError } from '../FileError.js';
 import { FilePath } from '../FilePath.js';
-import { ErrnoException, errnoTask, Internal } from '../Internal.js';
+import { ErrnoException } from '../internal/ErrnoException.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 type FileType = 'directory' | 'file' | 'symlink';
 
@@ -24,7 +26,7 @@ export function ensureDirectory(filePath: FilePath): Task<void, FileError> {
 export async function ensureDirectoryAsync(filePath: FilePath): Promise<void> {
   const linkType = await linkStat(filePath);
   if (linkType == null) {
-    await Internal.FS.mkdir(filePath, { recursive: true });
+    await NodeFS.mkdir(filePath, { recursive: true });
   } else {
     ensureType(filePath, 'directory', linkType);
   }
@@ -48,7 +50,7 @@ export async function ensureFileAsync(filePath: FilePath): Promise<void> {
   const linkType = await linkStat(filePath);
   if (linkType == null) {
     await ensureDirectoryAsync(FilePath.dirname(filePath));
-    await Internal.FS.writeFile(filePath, '');
+    await NodeFS.writeFile(filePath, '');
   } else {
     ensureType(filePath, 'file', linkType);
   }
@@ -73,7 +75,7 @@ export async function ensureSymbolicLinkAsync(source: FilePath, destination: Fil
   const destinationLinkType = await linkStat(destination);
   if (destinationLinkType == null) {
     await ensureDirectoryAsync(FilePath.dirname(destination));
-    await Internal.FS.symlink(source, destination);
+    await NodeFS.symlink(source, destination);
   } else {
     ensureType(destination, 'symlink', destinationLinkType);
   }
@@ -99,7 +101,7 @@ function ensureTypeError(filePath: FilePath, expectedType: FileType, actualType:
 
 async function linkStat(filePath: FilePath): Promise<Option<FileType>> {
   try {
-    const stats = await Internal.FS.lstat(filePath);
+    const stats = await NodeFS.lstat(filePath);
 
     return stats.isFile() ? 'file' : stats.isDirectory() ? 'directory' : stats.isSymbolicLink() ? 'symlink' : undefined;
   } catch (error: unknown) {

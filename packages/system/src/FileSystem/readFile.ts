@@ -7,7 +7,8 @@ import { from as taskFrom } from '@w5s/task/Task/from';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoExceptionHandler, Internal } from '../Internal.js';
+import { errnoExceptionHandler } from '../internal/errnoExceptionHandler.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Asynchronously reads the entire contents of a file.
@@ -31,7 +32,7 @@ export function readFile(
     };
     try {
       resolve(
-        await Internal.FS.readFile(file, {
+        await NodeFS.readFile(file, {
           ...options,
           signal: controller.signal,
         }),

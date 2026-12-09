@@ -7,7 +7,7 @@ import { generateStats } from '../_test/config.js';
 import { FilePath } from '../FilePath.js';
 import { FileSize } from '../FileSize.js';
 import { DeviceID, FileID, FileStatus, GroupID, UserID } from '../FileStatus.js';
-import { Internal } from '../Internal.js';
+import { NodeFS } from '../internal/NodeFS.js';
 import { readFileStatus, readSymbolicLinkStatus } from './readFileStatus.js';
 
 const expectTask = withTask(expect);
@@ -15,7 +15,7 @@ const expectTask = withTask(expect);
 describe(readFileStatus, () => {
   it('should convert fs.Stat to FileStatus', async () => {
     const stats = generateStats();
-    const statMocked = vi.spyOn(Internal.FS, 'stat').mockImplementation(() => Promise.resolve(stats));
+    const statMocked = vi.spyOn(NodeFS, 'stat').mockImplementation(() => Promise.resolve(stats));
     const args = [FilePath('path')] as const;
     const task = readFileStatus(...args);
     await expectTask(task).toResolveAsync(
@@ -45,7 +45,7 @@ describe(readFileStatus, () => {
 describe(readSymbolicLinkStatus, () => {
   it('should convert fs.Stat to FileStatus', async () => {
     const stats = generateStats();
-    const lstatMocked = vi.spyOn(Internal.FS, 'lstat').mockImplementation(() => Promise.resolve(stats));
+    const lstatMocked = vi.spyOn(NodeFS, 'lstat').mockImplementation(() => Promise.resolve(stats));
     const args = [FilePath('path')] as const;
     const task = readSymbolicLinkStatus(...args);
     await expectTask(task).toResolveAsync(

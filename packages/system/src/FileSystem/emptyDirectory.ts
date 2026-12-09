@@ -3,7 +3,9 @@ import type { Task } from '@w5s/task/Task';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
+import { NodePath } from '../internal/NodePath.js';
 
 /**
  * Ensures that a directory is empty. Deletes directory contents if the directory is not empty. If the directory does not exist, it is created. The directory itself is not deleted.
@@ -21,15 +23,15 @@ export function emptyDirectory(filePath: FilePath): Task<void, FileError> {
 
 export async function emptyDirectoryAsync(path: string): Promise<void> {
   try {
-    const items = await Internal.FS.readdir(path);
+    const items = await NodeFS.readdir(path);
     await Promise.all(
       items.map((item) =>
-        Internal.FS.rm(Internal.Path.join(path, item), {
+        NodeFS.rm(NodePath.join(path, item), {
           force: true,
           recursive: true,
         })),
     );
   } catch {
-    await Internal.FS.mkdir(path, { recursive: true });
+    await NodeFS.mkdir(path, { recursive: true });
   }
 }

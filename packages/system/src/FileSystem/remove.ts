@@ -4,7 +4,8 @@ import type * as nodeFS from 'node:fs';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Removes files and directories (modeled on the standard POSIX `rm` utility).
@@ -18,7 +19,7 @@ import { errnoTask, Internal } from '../Internal.js';
  * @param options The options to be used when removing the file.
  */
 export function remove(filePath: FilePath, options?: remove.Options): Task<void, FileError> {
-  return errnoTask(Internal.FS.rm)(filePath, options);
+  return errnoTask(NodeFS.rm)(filePath, options);
 }
 export namespace remove {
   export type Options = nodeFS.RmOptions;

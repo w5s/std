@@ -7,7 +7,8 @@ import { from as taskFrom } from '@w5s/task/Task/from';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoExceptionHandler, Internal } from '../Internal.js';
+import { errnoExceptionHandler } from '../internal/errnoExceptionHandler.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Asynchronously writes data to a file, replacing the file if it already exists.
@@ -38,7 +39,7 @@ export function writeFile(
     };
     try {
       resolve(
-        await Internal.FS.writeFile(file, data, {
+        await NodeFS.writeFile(file, data, {
           ...options,
           signal: controller.signal,
         }),

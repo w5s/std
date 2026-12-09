@@ -4,7 +4,8 @@ import type * as nodeFS from 'node:fs';
 import type { FileError } from '../FileError.js';
 import type { FilePath } from '../FilePath.js';
 
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Asynchronously creates a directory.
@@ -19,7 +20,7 @@ import { errnoTask, Internal } from '../Internal.js';
  */
 export function createDirectory(path: FilePath, options?: createDirectory.Options): Task<void, FileError> {
   return errnoTask(async (pathString: string, optionObject?: nodeFS.MakeDirectoryOptions) => {
-    await Internal.FS.mkdir(pathString, optionObject);
+    await NodeFS.mkdir(pathString, optionObject);
   })(path, options);
 }
 export namespace createDirectory {

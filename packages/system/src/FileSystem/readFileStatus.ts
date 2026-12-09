@@ -9,7 +9,8 @@ import type { FileSize } from '../FileSize.js';
 import type { DeviceID, FileID, GroupID, UserID } from '../FileStatus.js';
 
 import { FileStatus } from '../FileStatus.js';
-import { errnoTask, Internal } from '../Internal.js';
+import { errnoTask } from '../internal/errnoTask.js';
+import { NodeFS } from '../internal/NodeFS.js';
 
 /**
  * Returns a `FileStatus` object for the given `filePath`, if `filePath` refers to a symbolic link it returns the status of the link target.
@@ -22,7 +23,7 @@ import { errnoTask, Internal } from '../Internal.js';
  * @param filePath The path to the file
  */
 export function readFileStatus(filePath: FilePath): Task<FileStatus, FileError> {
-  return errnoTask(async (p: string) => fileStatusFromNodeJSStats(await Internal.FS.stat(p)))(filePath);
+  return errnoTask(async (p: string) => fileStatusFromNodeJSStats(await NodeFS.stat(p)))(filePath);
 }
 
 /**
@@ -36,7 +37,7 @@ export function readFileStatus(filePath: FilePath): Task<FileStatus, FileError> 
  * @param filePath The path to the file
  */
 export function readSymbolicLinkStatus(filePath: FilePath): Task<FileStatus, FileError> {
-  return errnoTask(async (p: string) => fileStatusFromNodeJSStats(await Internal.FS.lstat(p)))(filePath);
+  return errnoTask(async (p: string) => fileStatusFromNodeJSStats(await NodeFS.lstat(p)))(filePath);
 }
 
 function fileStatusFromNodeJSStats(stats: nodeFS.Stats): FileStatus {
