@@ -29,11 +29,17 @@ export const generateStats = (): fs.Stats => {
   const isSocket = randomBoolean();
   return {
     atime: randomDate(),
+    get atimeInstant() {
+      return Temporal.Instant.fromEpochMilliseconds(this.atime.getTime());
+    },
     get atimeMs() {
       return this.atime.getTime();
     },
     // ctimeNs: Math.random(),
     birthtime: randomDate(),
+    get birthtimeInstant() {
+      return Temporal.Instant.fromEpochMilliseconds(this.birthtime.getTime());
+    },
     get birthtimeMs() {
       return this.birthtime.getTime();
     },
@@ -41,6 +47,9 @@ export const generateStats = (): fs.Stats => {
     blocks: randomInt(),
     // mtimeNs: Math.random(),
     ctime: randomDate(),
+    get ctimeInstant() {
+      return Temporal.Instant.fromEpochMilliseconds(this.ctime.getTime());
+    },
     get ctimeMs() {
       return this.ctime.getTime();
     },
@@ -58,6 +67,9 @@ export const generateStats = (): fs.Stats => {
     mode: randomInt(),
     // atimeNs: Math.random(),
     mtime: randomDate(),
+    get mtimeInstant() {
+      return Temporal.Instant.fromEpochMilliseconds(this.mtime.getTime());
+    },
     get mtimeMs() {
       return this.mtime.getTime();
     },
