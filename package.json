@@ -31,6 +31,7 @@
     "mrm": "npm exec --package=@w5s/mrm-preset@latest --package=mrm -- mrm --preset @w5s/mrm-preset",
     "prepare": "managed-script",
     "prepare/packages": "turbo run prepare",
+    "prepare/skills": "managed-script",
     "release": "[ -n \"${CI:-}\" ] && npx lerna publish --yes || npx lerna publish",
     "rescue": "managed-script",
     "size-limit": "turbo run size-limit",
@@ -43,7 +44,9 @@
     "validate": "turbo run build lint test typecheck size-limit"
   },
   "managed-script": {
-    "extends": ["@w5s/managed-script-config"],
+    "extends": [
+      "@w5s/managed-script-config"
+    ],
     "scripts": {
       "build/tsc": "pnpm exec tsc -b tsconfig.build.json",
       "clean/tsc": "rm -rf dist",
@@ -93,6 +96,7 @@
     "markdown-magic-subpackage-list": "2.1.0",
     "size-limit": "14.3.0",
     "size-limit-preset-node-lib": "0.5.1",
+    "skills": "1.10.1",
     "tsdown": "0.23.8",
     "turbo": "2.11.14",
     "typedoc": "0.28.20",

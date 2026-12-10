@@ -297,6 +297,9 @@ importers:
       size-limit-preset-node-lib:
         specifier: 0.5.1
         version: 0.5.1(size-limit@14.3.0)
+      skills:
+        specifier: 1.10.1
+        version: 1.10.1
       tsdown:
         specifier: 0.23.8
         version: 0.23.8(typescript@6.0.3)
@@ -7901,6 +7904,9 @@ packages:
     resolution: {integrity: sha512-JYc0DPlpGWB40kH5g07gGTrYuMqV653k3uBKY6uITPWds3M0ov3GaWGp9lbE3Bzngx8+XkfzgvASb9vk9JDFXQ==}
     engines: {node: '>=14.16'}
 
+  nostics@1.4.0:
+    resolution: {integrity: sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==}
+
   npm-bundled@5.0.0:
     resolution: {integrity: sha512-JLSpbzh6UUXIEoqPsYBvVNVmyrjVZ1fzEFbqxKkTJQkWBO3xFzFT+KDnSKQWwOQNbuWRwt5LSD6HOTLGIWzfrw==}
     engines: {node: ^20.17.0 || >=22.9.0}
@@ -9279,6 +9285,11 @@ packages:
   size-limit@14.3.0:
     resolution: {integrity: sha512-SoT7DtEYQ9AkOIyrNmmHu8IyJyA3P/Q6EUVjUUinT0iBuaI6IOpWxwyI+teUxg8WdLwcTwbu9moKvw/LGlCE7g==}
     engines: {node: ^22.19.0 || ^24.5.0 || >=26.0.0}
+    hasBin: true
+
+  skills@1.10.1:
+    resolution: {integrity: sha512-1MeCSbmkj2h67upAOckv0Wvo22hjnghhJGp7NeBWkmWe0+1Pmmat5apbNd+RfmzpJZHMyD00Ztk+YojglGS6bQ==}
+    engines: {node: '>=22.20.0'}
     hasBin: true
 
   skin-tone@2.0.0:
@@ -19303,6 +19314,8 @@ snapshots:
 
   normalize-url@8.1.1: {}
 
+  nostics@1.4.0: {}
+
   npm-bundled@5.0.0:
     dependencies:
       npm-normalize-package-bin: 5.0.0
@@ -20971,6 +20984,12 @@ snapshots:
     dependencies:
       lilconfig: 3.1.5
       nanospinner: 1.2.2
+
+  skills@1.10.1:
+    dependencies:
+      nostics: 1.4.0
+      tar: 7.5.24
+      yaml: 2.9.1
 
   skin-tone@2.0.0:
     dependencies:
