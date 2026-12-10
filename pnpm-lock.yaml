@@ -250,8 +250,8 @@ importers:
         specifier: 1.2.1
         version: 1.2.1
       '@w5s/lefthook-config':
-        specifier: 1.8.0
-        version: 1.8.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(lefthook@2.3.1)
+        specifier: 1.8.1
+        version: 1.8.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(lefthook@2.3.1)
       '@w5s/managed-script':
         specifier: 1.0.0-alpha.7
         version: 1.0.0-alpha.7
@@ -4289,8 +4289,8 @@ packages:
     resolution: {integrity: sha512-C61N7oRtf/YjK1bO3/tLLCjd72T/c0HJVsGrZlZidVo87Cmi2/siHYAjSZ07pkZTHDMt8TltV/ai0Elm800m1w==}
     hasBin: true
 
-  '@w5s/lefthook-config@1.8.0':
-    resolution: {integrity: sha512-uVxaRt+zw5BeayNzUv/h9l6G+C0/DlicQOQD1U7hfYzpzMf896Lnkl2cdqbzBBYPX0fM7vhIHB6OKnh7XPkg4w==}
+  '@w5s/lefthook-config@1.8.1':
+    resolution: {integrity: sha512-H4p56BZoIbcpw7f0Ey04iWVJFXNUiOCNsAi+Zr+8qkluJ2nHpIokYATerY3vBGa6i2/8po7XKW0TaTsQhE2HNQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@commitlint/cli': ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0 || ^21.0.0
@@ -14993,7 +14993,7 @@ snapshots:
 
   '@w5s/git-worktree-manager@1.2.1': {}
 
-  '@w5s/lefthook-config@1.8.0(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(lefthook@2.3.1)':
+  '@w5s/lefthook-config@1.8.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(lefthook@2.3.1)':
     optionalDependencies:
       '@commitlint/cli': 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
