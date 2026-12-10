@@ -216,6 +216,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  dev:
+    '@types/node':
+      specifier: 26.6.11
+      version: 26.6.11
+
 pnpmfileChecksum: sha256-tCJbkr+GnoWNSMaDQFgd966cR9jmibhCv56g3yv48RU=
 
 importers:
@@ -227,13 +233,13 @@ importers:
         version: 21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3)
       '@lerna-lite/publish':
         specifier: 5.9.1
-        version: 5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)
+        version: 5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)
       '@size-limit/preset-small-lib':
         specifier: 14.3.0
         version: 14.3.0(size-limit@14.3.0)
       '@types/node':
-        specifier: 20.19.43
-        version: 20.19.43
+        specifier: catalog:dev
+        version: 26.6.11
       '@w5s/agent-config':
         specifier: 1.0.0-alpha.6
         version: 1.0.0-alpha.6
@@ -248,7 +254,7 @@ importers:
         version: 3.34.1(cspell@10.7.0)
       '@w5s/eslint-config':
         specifier: 7.3.2
-        version: 7.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+        version: 7.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@w5s/git-worktree-manager':
         specifier: 1.2.1
         version: 1.2.1
@@ -305,7 +311,7 @@ importers:
         version: 6.0.3
       vitest:
         specifier: 5.1.2
-        version: 5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
 
   apps/website:
     dependencies:
@@ -344,8 +350,8 @@ importers:
         specifier: 3.10.2
         version: 3.10.2
       '@types/node':
-        specifier: 20.19.43
-        version: 20.19.43
+        specifier: catalog:dev
+        version: 26.6.11
       '@types/react':
         specifier: 19.3.3
         version: 19.3.3
@@ -745,8 +751,8 @@ importers:
   packages/system:
     dependencies:
       '@types/node':
-        specifier: 20.19.43
-        version: 20.19.43
+        specifier: catalog:dev
+        version: 26.6.11
       '@w5s/byte-size':
         specifier: workspace:^1.0.0-alpha.0
         version: link:../byte-size
@@ -4066,11 +4072,11 @@ packages:
   '@types/node@17.0.45':
     resolution: {integrity: sha512-w+tIMs3rq2afQdsPJlODhoUEKzFP1ayaoyl1CcnwtIlsVe7K7bA1NGm4s3PraqTLlXnbIN84zuBlxBWo1u9BLw==}
 
-  '@types/node@20.19.43':
-    resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
-
   '@types/node@26.6.11':
     resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/parse-path@7.0.3':
     resolution: {integrity: sha512-LriObC2+KYZD3FzCrgWGv/qufdUy4eXrxcLgQMfYXgPbLIecKIsVBaQgUPmxSSLcjmYbDTQbMgr6qr6l/eb7Bg==}
@@ -6337,6 +6343,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   global-directory@5.0.0:
     resolution: {integrity: sha512-1pgFdhK3J2LeM+dVf2Pd424yHx2ou338lC0ErNP2hPx4j8eW1Sp0XqSjNxtk6Tc4Kr5wlWtSvz8cn2yb7/SG/w==}
@@ -9820,9 +9827,6 @@ packages:
 
   unconfig-core@7.5.0:
     resolution: {integrity: sha512-Su3FauozOGP44ZmKdHy2oE6LPjk51M/TRRjHv2HNCWiDvfvCoxC2lno6jevMA91MYAdCdwP05QnWdWpSbncX/w==}
-
-  undici-types@6.21.0:
-    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
@@ -13327,47 +13331,47 @@ snapshots:
 
   '@inquirer/ansi@2.1.2': {}
 
-  '@inquirer/core@12.1.2(@types/node@20.19.43)':
+  '@inquirer/core@12.1.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.1.2
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@20.19.43)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
       cli-width: 4.1.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.4
       mute-stream: 3.0.0
       signal-exit: 4.1.0
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
 
-  '@inquirer/expand@5.2.2(@types/node@20.19.43)':
+  '@inquirer/expand@5.2.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@20.19.43)
-      '@inquirer/type': 4.3.2(@types/node@20.19.43)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
 
   '@inquirer/figures@2.1.1': {}
 
-  '@inquirer/input@5.2.2(@types/node@20.19.43)':
+  '@inquirer/input@5.2.2(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/core': 12.1.2(@types/node@20.19.43)
-      '@inquirer/type': 4.3.2(@types/node@20.19.43)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
 
-  '@inquirer/select@5.3.2(@types/node@20.19.43)':
+  '@inquirer/select@5.3.2(@types/node@26.6.11)':
     dependencies:
       '@inquirer/ansi': 2.1.2
-      '@inquirer/core': 12.1.2(@types/node@20.19.43)
+      '@inquirer/core': 12.1.2(@types/node@26.6.11)
       '@inquirer/figures': 2.1.1
-      '@inquirer/type': 4.3.2(@types/node@20.19.43)
+      '@inquirer/type': 4.3.2(@types/node@26.6.11)
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
 
-  '@inquirer/type@4.3.2(@types/node@20.19.43)':
+  '@inquirer/type@4.3.2(@types/node@26.6.11)':
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
@@ -13386,7 +13390,7 @@ snapshots:
       '@jest/schemas': 29.6.3
       '@types/istanbul-lib-coverage': 2.0.6
       '@types/istanbul-reports': 3.0.4
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       '@types/yargs': 17.0.35
       chalk: 4.1.2
 
@@ -13552,25 +13556,25 @@ snapshots:
 
   '@leichtgewicht/ip-codec@2.0.5': {}
 
-  '@lerna-lite/cli@5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1))(@types/node@20.19.43)':
+  '@lerna-lite/cli@5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1))(@types/node@26.6.11)':
     dependencies:
-      '@lerna-lite/core': 5.9.1(@types/node@20.19.43)
-      '@lerna-lite/init': 5.9.1(@types/node@20.19.43)
+      '@lerna-lite/core': 5.9.1(@types/node@26.6.11)
+      '@lerna-lite/init': 5.9.1(@types/node@26.6.11)
       '@lerna-lite/npmlog': 5.4.1
       dotenv: 18.0.10
       import-local: 3.2.0
       yargs: 18.2.0
     optionalDependencies:
-      '@lerna-lite/publish': 5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)
-      '@lerna-lite/version': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1)
+      '@lerna-lite/publish': 5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)
+      '@lerna-lite/version': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@lerna-lite/core@5.9.1(@types/node@20.19.43)':
+  '@lerna-lite/core@5.9.1(@types/node@26.6.11)':
     dependencies:
-      '@inquirer/expand': 5.2.2(@types/node@20.19.43)
-      '@inquirer/input': 5.2.2(@types/node@20.19.43)
-      '@inquirer/select': 5.3.2(@types/node@20.19.43)
+      '@inquirer/expand': 5.2.2(@types/node@26.6.11)
+      '@inquirer/input': 5.2.2(@types/node@26.6.11)
+      '@inquirer/select': 5.3.2(@types/node@26.6.11)
       '@lerna-lite/npmlog': 5.4.1
       '@npmcli/run-script': 10.0.4
       ci-info: 4.5.0
@@ -13586,9 +13590,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/node'
 
-  '@lerna-lite/init@5.9.1(@types/node@20.19.43)':
+  '@lerna-lite/init@5.9.1(@types/node@26.6.11)':
     dependencies:
-      '@lerna-lite/core': 5.9.1(@types/node@20.19.43)
+      '@lerna-lite/core': 5.9.1(@types/node@26.6.11)
       write-json-file: 7.0.0
     transitivePeerDependencies:
       - '@types/node'
@@ -13598,12 +13602,12 @@ snapshots:
       fast-string-width: 3.0.2
       signal-exit: 4.1.0
 
-  '@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)':
+  '@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1)':
     dependencies:
-      '@lerna-lite/cli': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1))(@types/node@20.19.43)
-      '@lerna-lite/core': 5.9.1(@types/node@20.19.43)
+      '@lerna-lite/cli': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1))(@types/node@26.6.11)
+      '@lerna-lite/core': 5.9.1(@types/node@26.6.11)
       '@lerna-lite/npmlog': 5.4.1
-      '@lerna-lite/version': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1)
+      '@lerna-lite/version': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1)
       '@npmcli/arborist': 9.9.4(supports-color@8.1.1)
       '@npmcli/package-json': 7.0.5
       ci-info: 4.5.0
@@ -13625,12 +13629,12 @@ snapshots:
       - conventional-commits-filter
       - supports-color
 
-  '@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1)':
+  '@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1)':
     dependencies:
       '@conventional-changelog/git-client': 3.2.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)
       '@conventional-changelog/template': 1.4.1
-      '@lerna-lite/cli': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@20.19.43)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@20.19.43)(conventional-commits-filter@6.0.1))(@types/node@20.19.43)
-      '@lerna-lite/core': 5.9.1(@types/node@20.19.43)
+      '@lerna-lite/cli': 5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@lerna-lite/version@5.9.1(@lerna-lite/publish@5.9.1(@types/node@26.6.11)(conventional-commits-filter@6.0.1)(supports-color@8.1.1))(@types/node@26.6.11)(conventional-commits-filter@6.0.1))(@types/node@26.6.11)
+      '@lerna-lite/core': 5.9.1(@types/node@26.6.11)
       '@lerna-lite/npmlog': 5.4.1
       '@octokit/plugin-enterprise-rest': 6.0.1
       '@octokit/rest': 22.0.1
@@ -14616,11 +14620,11 @@ snapshots:
   '@types/body-parser@2.2.0':
     dependencies:
       '@types/connect': 3.4.38
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/bonjour@3.5.13':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/chai@5.2.3':
     dependencies:
@@ -14630,11 +14634,11 @@ snapshots:
   '@types/connect-history-api-fallback@1.5.4':
     dependencies:
       '@types/express-serve-static-core': 4.19.9
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/connect@3.4.38':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/debug@4.1.13':
     dependencies:
@@ -14657,7 +14661,7 @@ snapshots:
 
   '@types/express-serve-static-core@4.19.9':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       '@types/qs': 6.15.1
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
@@ -14683,7 +14687,7 @@ snapshots:
 
   '@types/http-proxy@1.17.17':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/istanbul-lib-coverage@2.0.6': {}
 
@@ -14713,15 +14717,15 @@ snapshots:
 
   '@types/mysql@2.15.28':
     dependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   '@types/node@17.0.45': {}
 
-  '@types/node@20.19.43':
-    dependencies:
-      undici-types: 6.21.0
-
   '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
+
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -14758,16 +14762,16 @@ snapshots:
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/send@0.17.6':
     dependencies:
       '@types/mime': 1.3.5
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/send@1.2.1':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/serve-index@1.9.4':
     dependencies:
@@ -14776,12 +14780,12 @@ snapshots:
   '@types/serve-static@1.15.10':
     dependencies:
       '@types/http-errors': 2.0.5
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       '@types/send': 0.17.6
 
   '@types/sockjs@0.3.36':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/unist@2.0.11': {}
 
@@ -14789,7 +14793,7 @@ snapshots:
 
   '@types/ws@8.18.2':
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -14894,7 +14898,7 @@ snapshots:
 
   '@ungap/structured-clone@1.4.0': {}
 
-  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
+  '@vitest/eslint-plugin@1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@typescript-eslint/scope-manager': 8.74.0
       '@typescript-eslint/utils': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
@@ -14902,19 +14906,19 @@ snapshots:
     optionalDependencies:
       '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       typescript: 6.0.3
-      vitest: 5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      vitest: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@typescript/native'
       - supports-color
 
-  '@vitest/mocker@5.1.2(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
+  '@vitest/mocker@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
 
@@ -14965,7 +14969,7 @@ snapshots:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       typescript: 6.0.3
 
-  '@w5s/eslint-config@7.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
+  '@w5s/eslint-config@7.3.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))':
     dependencies:
       '@e18e/eslint-plugin': 0.8.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       '@eslint-react/eslint-plugin': 5.30.8(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
@@ -14975,7 +14979,7 @@ snapshots:
       '@stylistic/eslint-plugin': 6.0.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       '@typescript-eslint/eslint-plugin': 8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@typescript-eslint/parser': 8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
-      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
+      '@vitest/eslint-plugin': 1.6.28(@typescript-eslint/eslint-plugin@8.74.0(@typescript-eslint/parser@8.74.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3))(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)(vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))
       '@w5s/dev': 7.2.1
       '@w5s/eslint-config-ignore': 1.35.2(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))(typescript@6.0.3)
       '@w5s/prettier-config': 3.30.1
@@ -17079,7 +17083,7 @@ snapshots:
 
   eval@0.1.8:
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       require-like: 0.1.2
 
   event-emitter@0.3.7:
@@ -18137,7 +18141,7 @@ snapshots:
   jest-util@29.7.0:
     dependencies:
       '@jest/types': 29.6.3
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       chalk: 4.1.2
       ci-info: 3.9.0
       graceful-fs: 4.2.12
@@ -18145,13 +18149,13 @@ snapshots:
 
   jest-worker@27.5.1:
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       merge-stream: 2.0.0
       supports-color: 8.1.1
 
   jest-worker@29.7.0:
     dependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.12
       jest-util: 29.7.0
       merge-stream: 2.0.0
       supports-color: 8.1.1
@@ -21530,8 +21534,6 @@ snapshots:
       '@quansync/fs': 1.1.0
       quansync: 1.0.0
 
-  undici-types@6.21.0: {}
-
   undici-types@8.9.0: {}
 
   undici@6.29.2: {}
@@ -21676,7 +21678,7 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.4
 
-  vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1):
+  vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -21684,7 +21686,7 @@ snapshots:
       rolldown: 1.3.4
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
       esbuild: 0.28.2
       fsevents: 2.3.3
       jiti: 2.7.0
@@ -21692,10 +21694,10 @@ snapshots:
       terser: 5.51.4
       yaml: 2.9.1
 
-  vitest@5.1.2(@types/node@20.19.43)(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
+  vitest@5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
+      '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -21706,10 +21708,10 @@ snapshots:
       tinybench: 6.2.5
       tinyexec: 1.5.0
       tinyglobby: 0.2.17
-      vite: 8.4.1(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
+      vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 20.19.43
+      '@types/node': 26.6.11
     transitivePeerDependencies:
       - msw
 

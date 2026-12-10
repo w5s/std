@@ -49,7 +49,7 @@
     "validate": "managed-script"
   },
   "dependencies": {
-    "@types/node": "20.19.43",
+    "@types/node": "catalog:dev",
     "@w5s/byte-size": "workspace:^1.0.0-alpha.0",
     "@w5s/core": "workspace:^1.0.0-alpha.0",
     "@w5s/core-type": "workspace:^1.0.0-alpha.0",

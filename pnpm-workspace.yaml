@@ -6,3 +6,8 @@ allowBuilds:
   sqlite3: true
 configDependencies:
   '@w5s/pnpm-plugin-config': 1.13.0
+catalogs:
+  dev:
+    '@types/node': '26.6.11'
+minimumReleaseAgeExclude:
+  - '@types/node@26.6.12'
