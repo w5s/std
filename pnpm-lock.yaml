@@ -234,6 +234,9 @@ importers:
       '@types/node':
         specifier: 20.19.43
         version: 20.19.43
+      '@w5s/agent-config':
+        specifier: 1.0.0-alpha.6
+        version: 1.0.0-alpha.6
       '@w5s/commitlint-config':
         specifier: 3.33.1
         version: 3.33.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))
@@ -4228,6 +4231,10 @@ packages:
   '@vscode/codicons@0.0.35':
     resolution: {integrity: sha512-7iiKdA5wHVYSbO7/Mm0hiHD3i4h+9hKUe1O4hISAe/nHhagMwb2ZbFC8jU6d7Cw+JNT2dWXN2j+WHbkhT5/l2w==}
 
+  '@w5s/agent-config@1.0.0-alpha.6':
+    resolution: {integrity: sha512-bY/muaRIDP19OIEU0keefRwcfKBBiS1oJvhGko6G5qhSfc9pOORrVGN7Wwrzrh1f4apMLOhgjlYAzEOs7cdeMw==}
+    engines: {node: '>=22.18.0'}
+
   '@w5s/commitlint-config@3.33.1':
     resolution: {integrity: sha512-U37amgV1w7lw9B2mEU1TSVOkLa5LZcye5MufuaVEPx7hu6EtPlYFF+NcvpC8KhsiKxGxWbYF/wHFGC02qK1wuQ==}
     engines: {node: '>=22.0.0'}
@@ -5535,6 +5542,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -14911,6 +14919,8 @@ snapshots:
   '@vitest/spy@5.1.2': {}
 
   '@vscode/codicons@0.0.35': {}
+
+  '@w5s/agent-config@1.0.0-alpha.6': {}
 
   '@w5s/commitlint-config@3.33.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))':
     dependencies:
