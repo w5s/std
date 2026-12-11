@@ -247,8 +247,8 @@ importers:
         specifier: 3.33.1
         version: 3.33.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))
       '@w5s/conventional-changelog':
-        specifier: 3.35.0
-        version: 3.35.0
+        specifier: 3.35.1
+        version: 3.35.1
       '@w5s/cspell-config':
         specifier: 3.34.1
         version: 3.34.1(cspell@10.7.0)
@@ -4252,10 +4252,6 @@ packages:
 
   '@w5s/configurator-core@1.24.1':
     resolution: {integrity: sha512-QsZ1CjW6KgX3puW0XqHiRXD71X/tfU9q85+chlcaRjCqZT3GhHKiPde1JLzwLCcl/LQORC7QQt1muGJsGWleJw==}
-    engines: {node: '>=22.0.0'}
-
-  '@w5s/conventional-changelog@3.35.0':
-    resolution: {integrity: sha512-GvccFFOWyW2NIetlv2tlc6RSHswH+OJF2tr2QeRo/fVkY18R5LhCKF9dLW9Myzmi2AJ8j+uC557FSdk1XfJp4g==}
     engines: {node: '>=22.0.0'}
 
   '@w5s/conventional-changelog@3.35.1':
@@ -14937,12 +14933,6 @@ snapshots:
     dependencies:
       handlebars: 4.7.10
       yaml: 2.9.1
-
-  '@w5s/conventional-changelog@3.35.0':
-    dependencies:
-      '@commitlint/types': 21.3.0
-      emoji-regex: 11.0.0
-      gitmojis: 3.15.0
 
   '@w5s/conventional-changelog@3.35.1':
     dependencies:
