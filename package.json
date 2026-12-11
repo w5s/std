@@ -76,7 +76,7 @@
     "@types/node": "catalog:dev",
     "@w5s/agent-config": "1.0.0-alpha.6",
     "@w5s/commitlint-config": "3.33.1",
-    "@w5s/conventional-changelog": "3.35.0",
+    "@w5s/conventional-changelog": "3.35.1",
     "@w5s/cspell-config": "3.34.1",
     "@w5s/eslint-config": "7.3.2",
     "@w5s/git-worktree-manager": "1.2.1",
