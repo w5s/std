@@ -1,15 +1,15 @@
 import { Ref } from '@w5s/core/Ref';
 import { describe, expect, it } from 'vitest';
 
-import { useConfiguration } from './useConfiguration.js';
+import { configurationFor } from './configurationFor.js';
 
-describe(useConfiguration, () => {
+describe(configurationFor, () => {
   it('should initialize configuration and expose initial', () => {
     const store = Ref({});
     const meta = { name: 'app' } as const;
     const initial = { mode: 'light', retries: 2 };
 
-    const configuration = useConfiguration(meta, initial, store);
+    const configuration = configurationFor(meta, initial, store);
 
     expect(configuration.current).toEqual(initial);
     expect(configuration.initial).toEqual(initial);
@@ -25,7 +25,7 @@ describe(useConfiguration, () => {
     const meta = { name: 'app' } as const;
     const initial = { mode: 'light', retries: 2 };
 
-    const configuration = useConfiguration(meta, initial, store);
+    const configuration = configurationFor(meta, initial, store);
 
     expect(configuration.get('mode')).toBe('light');
 
@@ -48,7 +48,7 @@ describe(useConfiguration, () => {
     const meta = { name: 'app' } as const;
     const initial = { mode: 'light', retries: 1 };
 
-    const configuration = useConfiguration(meta, initial, store);
+    const configuration = configurationFor(meta, initial, store);
 
     expect(configuration.current).toEqual({ mode: 'dark', retries: 5 });
     expect(store.current.app).toEqual({

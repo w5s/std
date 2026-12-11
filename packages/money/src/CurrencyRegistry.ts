@@ -1,6 +1,6 @@
 import type { Option } from '@w5s/core/Option';
 
-import { type Meta, useState } from '@w5s/application';
+import { type Meta, stateFor } from '@w5s/application';
 
 import type { Currency } from './Currency/Currency.js';
 
@@ -33,7 +33,7 @@ export interface CurrencyRegistry {
 }
 
 export function CurrencyRegistry(_meta: Meta): CurrencyRegistry {
-  const codeIndex = useState<Readonly<Record<string, Currency>>>(_meta, 'currency', Object.freeze({}));
+  const codeIndex = stateFor<Readonly<Record<string, Currency>>>(_meta, 'currency', Object.freeze({}));
 
   function add(currency: Currency): void {
     codeIndex.current = {

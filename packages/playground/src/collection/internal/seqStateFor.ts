@@ -13,7 +13,7 @@ export interface SeqState<T> {
  * @internal
  * @example
  */
-export function useSeqState<T>(iterable: Iterable<T>): SeqState<T> {
+export function seqStateFor<T>(iterable: Iterable<T>): SeqState<T> {
   if (typeof iterable === 'string') {
     return {
       currentIterator: undefined,

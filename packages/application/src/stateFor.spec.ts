@@ -1,14 +1,14 @@
 import { Ref } from '@w5s/core/Ref';
 import { describe, expect, it } from 'vitest';
 
-import { useState } from './useState.js';
+import { stateFor } from './stateFor.js';
 
-describe(useState, () => {
+describe(stateFor, () => {
   it('should initialize state for namespace and key', () => {
     const store = Ref({});
     const meta = { name: 'app' } as const;
 
-    const counter = useState(meta, 'counter', 1, store);
+    const counter = stateFor(meta, 'counter', 1, store);
 
     expect(counter.current).toBe(1);
     expect(store.current).toEqual({
@@ -30,7 +30,7 @@ describe(useState, () => {
     });
     const meta = { name: 'app' } as const;
 
-    const counter = useState(meta, 'counter', 1, store);
+    const counter = stateFor(meta, 'counter', 1, store);
 
     expect(counter.current).toBe(5);
     expect(store.current.app.state).toEqual({ counter: 5 });
@@ -44,7 +44,7 @@ describe(useState, () => {
     });
     const meta = { name: 'app' } as const;
 
-    const counter = useState(meta, 'counter', 1, store);
+    const counter = stateFor(meta, 'counter', 1, store);
 
     expect(counter.current).toBe(1);
     expect(store.current).toEqual({

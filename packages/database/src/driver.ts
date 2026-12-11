@@ -1,14 +1,14 @@
 import type { DatabaseDriverMap } from '@w5s/database';
 import type { TaskCanceler } from '@w5s/task';
 
-import { useState } from '@w5s/application';
+import { stateFor } from '@w5s/application';
 
 import type { SQLStatement } from './sql.js';
 
 import { DatabaseError } from './error.js';
 import { meta } from './meta.js';
 
-const registry = useState<Readonly<Record<string, any>>>(meta, 'registry', {});
+const registry = stateFor<Readonly<Record<string, any>>>(meta, 'registry', {});
 
 function notFound(name: string): never {
   throw new ReferenceError(`${name} driver not found`);

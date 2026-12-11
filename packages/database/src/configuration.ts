@@ -1,8 +1,8 @@
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 import { meta } from './meta.js';
 
 /**
  * Database Application reference
  */
-export const configuration = useConfiguration(meta, {});
+export const configuration = configurationFor(meta, {});

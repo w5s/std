@@ -1,14 +1,14 @@
 import { Ref } from '@w5s/core/Ref';
 import { describe, expect, it } from 'vitest';
 
-import { useNamespace } from './useNamespace.js';
+import { namespaceFor } from './namespaceFor.js';
 
-describe(useNamespace, () => {
+describe(namespaceFor, () => {
   it('should create namespace in store when missing', () => {
     const store = Ref({});
     const meta = { name: 'app' } as const;
 
-    const namespace = useNamespace(meta, store);
+    const namespace = namespaceFor(meta, store);
 
     expect(namespace.current).toEqual({});
     expect(store.current).toEqual({ app: {} });
@@ -19,7 +19,7 @@ describe(useNamespace, () => {
     const store = Ref({ app: existing });
     const meta = { name: 'app' } as const;
 
-    const namespace = useNamespace(meta, store);
+    const namespace = namespaceFor(meta, store);
 
     expect(namespace.current).toEqual(existing);
     expect(namespace.current).toBe(existing);
@@ -29,7 +29,7 @@ describe(useNamespace, () => {
     const store = Ref({ other: { state: { value: 1 } } });
     const meta = { name: 'app' } as const;
 
-    const namespace = useNamespace(meta, store);
+    const namespace = namespaceFor(meta, store);
     namespace.current = { configuration: { retries: 2 } };
 
     expect(store.current).toEqual({

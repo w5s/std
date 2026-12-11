@@ -1,4 +1,4 @@
-import { useShadowStorage } from './useShadowStorage.js';
+import { shadowStorageFor } from './shadowStorageFor.js';
 
 /**
  * Get or create a storage {@link Map} at `globalThis[Symbol.for('@w5s/shadow-storage')]`.
@@ -13,4 +13,4 @@ import { useShadowStorage } from './useShadowStorage.js';
  * globalStorage.get();// ['foo', 'bar']
  * ```
  */
-export const globalStorage = useShadowStorage(globalThis);
+export const globalStorage = shadowStorageFor(globalThis);

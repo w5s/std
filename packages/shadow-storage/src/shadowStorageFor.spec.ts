@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
 import { $shadowStorage } from './$shadowStorage.js';
-import { useShadowStorage } from './useShadowStorage.js';
+import { shadowStorageFor } from './shadowStorageFor.js';
 
-describe(useShadowStorage, () => {
+describe(shadowStorageFor, () => {
   it('should be a map', () => {
-    const storage = useShadowStorage({});
+    const storage = shadowStorageFor({});
 
     expect(storage).toBeInstanceOf(Map);
   });
   it('should attached to host[$shadowStorage]', () => {
     const host = {};
-    const storage = useShadowStorage(host);
+    const storage = shadowStorageFor(host);
     expect(host).toEqual(
       expect.objectContaining({
         [$shadowStorage]: storage,

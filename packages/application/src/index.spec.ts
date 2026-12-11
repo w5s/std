@@ -6,11 +6,11 @@ describe('index', () => {
   it('exports', () => {
     expect(new Set(Object.keys(Module))).toEqual(
       new Set([
+        'configurationFor',
         // public exports
         'meta',
-        'useConfiguration',
-        'useRef',
-        'useState',
+        'refFor',
+        'stateFor',
       ]),
     );
   });

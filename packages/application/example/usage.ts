@@ -1,8 +1,8 @@
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 const meta = { name: 'my-app' };
 
-const configuration = useConfiguration(meta, {
+const configuration = configurationFor(meta, {
   myVar: 1,
 });
 configuration.update({

@@ -1,12 +1,12 @@
 import { Ref } from '@w5s/core/Ref';
-import { useGlobal } from '@w5s/shadow-storage';
+import { globalFor } from '@w5s/shadow-storage';
 
 import type { Initializer } from '../Initializer.js';
 
 import { InitializerStatus } from '../InitializerStatus.js';
 import { meta } from '../meta.js';
 
-export const state = useGlobal(meta.name, () => Ref<Record<Initializer['id'], InitializerStatus>>({}));
+export const state = globalFor(meta.name, () => Ref<Record<Initializer['id'], InitializerStatus>>({}));
 
 export function getStatus(initializer: Initializer): InitializerStatus {
   return state.current[initializer.id] ?? InitializerStatus.Stopped;

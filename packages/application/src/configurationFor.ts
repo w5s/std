@@ -4,15 +4,15 @@ import type { ConfigurationRef } from './ConfigurationRef.js';
 import type { Meta } from './meta.js';
 import type { State } from './State.js';
 
-import { useNamespace } from './useNamespace.js';
-import { useRef } from './useRef.js';
+import { namespaceFor } from './namespaceFor.js';
+import { refFor } from './refFor.js';
 
 /**
  *
  * @example
  * ```typescript
  * const app = { name: 'my-app' };
- * const configRef = useConfiguration(app, { mode: 'light', retries: 3 });
+ * const configRef = configurationFor(app, { mode: 'light', retries: 3 });
  * configRef.update({ retries: 4 });
  * console.log(configRef.current); // { mode: 'light', retries: 4 }
  * ```
@@ -20,13 +20,13 @@ import { useRef } from './useRef.js';
  * @param initial
  * @param store
  */
-export function useConfiguration<Configuration>(
+export function configurationFor<Configuration>(
   meta: Meta,
   initial: Configuration,
   store?: Ref<State>,
 ): ConfigurationRef<Configuration> {
-  const namespace = useNamespace(meta, store);
-  const configuration = useRef(namespace, 'configuration', initial);
+  const namespace = namespaceFor(meta, store);
+  const configuration = refFor(namespace, 'configuration', initial);
 
   function modify(fn: (current: Configuration) => Configuration): void {
     configuration.current = fn(configuration.current);

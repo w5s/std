@@ -1,7 +1,7 @@
 /* eslint-disable ts/no-unsafe-assignment */
 import type { Seq as SeqInterface } from '../Seq.js';
 
-import { useSeqState } from '../internal/useSeqState.js';
+import { seqStateFor } from '../internal/seqStateFor.js';
 import { seqIterable } from './seqIterable.js';
 
 /**
@@ -15,7 +15,7 @@ export class Seq<T> implements SeqInterface<T> {
   }
 
   * [Symbol.iterator]() {
-    const seqState = useSeqState(this[seqIterable]);
+    const seqState = seqStateFor(this[seqIterable]);
     const { currentIterator, resolvedValues } = seqState;
     yield* resolvedValues;
 

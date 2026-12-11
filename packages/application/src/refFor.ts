@@ -11,19 +11,19 @@ import { registry } from './internal/registry.js';
  *
  * @example
  * ```typescript
- * const globalStorage = useShadowStorage(globalThis);
- * const counterRef = useRef<number>(globalStorage, 'counter', 1);
+ * const globalStorage = shadowStorageFor(globalThis);
+ * const counterRef = refFor<number>(globalStorage, 'counter', 1);
  * // globalStorage == Map { counter => 1 }
  *
  * const state = Ref({});
- * const counterRef = useRef<number>(state, 'counter', 2);
+ * const counterRef = refFor<number>(state, 'counter', 2);
  * // state == { counter: 2 }
  * ```
  * @param hostObject the ref or storage containing the value
  * @param key the key where data is stored
  * @param initialValue the initial value
  */
-export function useRef<V>(
+export function refFor<V>(
   hostObject: Ref<Record<string | symbol, unknown>> | ShadowStorage,
   key: StateKey,
   initialValue: V,
@@ -35,14 +35,14 @@ export function useRef<V>(
   }
   let returnValue: Ref<any> | undefined = hostRegistry.get(key);
   if (returnValue === undefined) {
-    returnValue = ShadowStorage.hasInstance(hostObject) ? useRefStorage(hostObject, key, initialValue) : useRefMap(hostObject, key, initialValue);
+    returnValue = ShadowStorage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue);
     hostRegistry.set(key, returnValue);
   }
   // eslint-disable-next-line ts/no-unsafe-return
   return returnValue;
 }
 
-function useRefMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: StateKey, initialValue: T): Ref<T> {
+function refForMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: StateKey, initialValue: T): Ref<T> {
   const propertyRef: Ref<T> = {
     get current() {
       return ref.current[propertyName] as T;
@@ -61,7 +61,7 @@ function useRefMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: 
   return propertyRef;
 }
 
-function useRefStorage<V>(hostObject: ShadowStorage, key: StateKey, initialValue: V): Ref<V> {
+function refForStorage<V>(hostObject: ShadowStorage, key: StateKey, initialValue: V): Ref<V> {
   const ref: Ref<V> = {
     get current() {
       return hostObject.get(key) as V;

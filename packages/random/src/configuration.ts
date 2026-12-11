@@ -1,4 +1,4 @@
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 import { meta } from './meta.js';
 
@@ -14,6 +14,6 @@ type RandomNumberFunction = () => number;
 /**
  * Random Application
  */
-export const configuration = useConfiguration<Configuration>(meta, {
+export const configuration = configurationFor<Configuration>(meta, {
   randomNumberGenerator: () => Math.random(),
 });

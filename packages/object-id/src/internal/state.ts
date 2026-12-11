@@ -1,4 +1,4 @@
-import { useGlobal } from '@w5s/shadow-storage';
+import { globalFor } from '@w5s/shadow-storage';
 
 import type { ObjectId, ObjectIdParameter } from '../objectId.js';
 
@@ -16,7 +16,7 @@ export interface ObjectIdState {
   refs: WeakMap<ObjectIdParameter, ObjectId>;
 }
 
-export const state = useGlobal(
+export const state = globalFor(
   meta.name,
   (): ObjectIdState => ({
     currentId: 1 as ObjectId,

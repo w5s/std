@@ -1,4 +1,4 @@
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 import type { JobProvider } from './JobProvider.js';
 
@@ -15,6 +15,6 @@ export interface Configuration {
 /**
  * Log Application reference
  */
-export const configuration = useConfiguration<Configuration>(meta, {
+export const configuration = configurationFor<Configuration>(meta, {
   provider: new MemoryJobProvider(),
 });

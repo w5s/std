@@ -1,6 +1,6 @@
 import type { UUIDString } from '@w5s/core/Type/UUID';
 
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 import { meta } from './meta.js';
 
@@ -16,6 +16,6 @@ type RandomUUIDFunction = () => UUIDString;
 /**
  * Random Application
  */
-export const configuration = useConfiguration<Configuration>(meta, {
+export const configuration = configurationFor<Configuration>(meta, {
   randomUUIDGenerator: () => crypto.randomUUID(),
 });

@@ -1,4 +1,4 @@
-import { useConfiguration } from '@w5s/application';
+import { configurationFor } from '@w5s/application';
 
 import type { LogHandler } from './LogHandler.js';
 
@@ -14,6 +14,6 @@ export interface Configuration {
 /**
  * Log Application reference
  */
-export const configuration = useConfiguration<Configuration>(meta, {
+export const configuration = configurationFor<Configuration>(meta, {
   handler: {},
 });

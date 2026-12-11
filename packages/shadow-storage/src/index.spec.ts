@@ -8,12 +8,12 @@ describe('index', () => {
       new Set([
         // Public API
         '$shadowStorage',
+        'globalFor',
         'globalStorage',
         'meta',
         'ShadowStorage',
-        'useGlobal',
-        'useShadowStorage',
-        'useShadowStorageGetter',
+        'shadowStorageFor',
+        'shadowStorageGetterFor',
       ]),
     );
   });

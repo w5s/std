@@ -6,12 +6,13 @@ import { ShadowStorage } from './ShadowStorage.js';
  *
  * @example
  * ```typescript
- * const objectStorage = useShadowStorage(someObject);
- * const globalStorage = useShadowStorage(globalThis);
+ * const object = {};
+ * const objectStorage = shadowStorageFor(object);// returns object[$shadowStorage] or set if it doesn't exist;
+ *
  * ```
  * @param hostObject the object hosting the storage
  */
-export function useShadowStorage(hostObject: object): ShadowStorage {
+export function shadowStorageFor(hostObject: object): ShadowStorage {
   const target = hostObject as Record<string | symbol, unknown>;
 
   return (target[$shadowStorage] as ShadowStorage | undefined) ?? (target[$shadowStorage] = ShadowStorage.create());
