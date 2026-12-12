@@ -6,4 +6,4 @@ import type { StateKey } from '../StateKey.js';
 
 import { meta } from '../meta.js';
 
-export const registry = globalFor(meta.name + '/refForRegistry', () => new WeakMap<object, Map<StateKey, Ref<unknown>>>());
+export const refRegistry = globalFor(meta.name + '/refRegistry', () => new WeakMap<object, Map<StateKey, Ref<unknown>>>());

@@ -5,7 +5,7 @@ import { Storage } from '@w5s/shadow-storage';
 import type { StateKey } from './StateKey.js';
 
 import { getOrInsertComputed } from './internal/getOrInsertComputed.js';
-import { registry } from './internal/registry.js';
+import { refRegistry } from './internal/refRegistry.js';
 
 /**
  * Return a new `Ref` stored at `storage.get(key)` or `ref.value[key]`
@@ -28,7 +28,7 @@ export function refFor<V>(
   key: StateKey,
   initialValue: V,
 ): Ref<V> {
-  const hostRegistry = getOrInsertComputed(registry, hostObject, () => new Map<StateKey, Ref<unknown>>());
+  const hostRegistry = getOrInsertComputed(refRegistry, hostObject, () => new Map<StateKey, Ref<unknown>>());
 
   return getOrInsertComputed(hostRegistry, key, () =>
     Storage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue));
