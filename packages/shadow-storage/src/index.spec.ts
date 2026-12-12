@@ -11,8 +11,8 @@ describe('index', () => {
         'globalFor',
         'globalStorage',
         'meta',
-        'ShadowStorage',
         'shadowStorageFor',
+        'Storage',
       ]),
     );
   });

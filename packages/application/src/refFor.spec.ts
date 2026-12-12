@@ -1,12 +1,12 @@
 import { Ref } from '@w5s/core/Ref';
-import { ShadowStorage } from '@w5s/shadow-storage';
+import { Storage } from '@w5s/shadow-storage';
 import { describe, expect, it } from 'vitest';
 
 import { refFor } from './refFor.js';
 
 describe(refFor, () => {
   describe('+ Storage', () => {
-    const anyStorage = ShadowStorage.create();
+    const anyStorage = Storage.create();
 
     it('should initialize with initial value', () => {
       const ref = refFor(anyStorage, 'some_test_ref', 0);

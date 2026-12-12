@@ -1,5 +1,5 @@
 import { $shadowStorage } from './$shadowStorage.js';
-import { ShadowStorage } from './ShadowStorage.js';
+import { Storage } from './Storage.js';
 
 /**
  * Get or create a map object storage for `hostObject`
@@ -12,8 +12,8 @@ import { ShadowStorage } from './ShadowStorage.js';
  * ```
  * @param hostObject the object hosting the storage
  */
-export function shadowStorageFor(hostObject: object): ShadowStorage {
+export function shadowStorageFor(hostObject: object): Storage {
   const target = hostObject as Record<string | symbol, unknown>;
 
-  return (target[$shadowStorage] as ShadowStorage | undefined) ?? (target[$shadowStorage] = ShadowStorage.create());
+  return (target[$shadowStorage] as Storage | undefined) ?? (target[$shadowStorage] = Storage.create());
 }

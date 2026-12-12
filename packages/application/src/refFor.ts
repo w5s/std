@@ -1,6 +1,6 @@
 import type { Ref } from '@w5s/core/Ref';
 
-import { ShadowStorage } from '@w5s/shadow-storage';
+import { Storage } from '@w5s/shadow-storage';
 
 import type { StateKey } from './StateKey.js';
 
@@ -24,14 +24,14 @@ import { registry } from './internal/registry.js';
  * @param initialValue the initial value
  */
 export function refFor<V>(
-  hostObject: Ref<Record<string | symbol, unknown>> | ShadowStorage,
+  hostObject: Ref<Record<string | symbol, unknown>> | Storage,
   key: StateKey,
   initialValue: V,
 ): Ref<V> {
   const hostRegistry = getOrInsertComputed(registry, hostObject, () => new Map<StateKey, Ref<unknown>>());
 
   return getOrInsertComputed(hostRegistry, key, () =>
-    ShadowStorage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue));
+    Storage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue));
 }
 
 function refForMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: StateKey, initialValue: T): Ref<T> {
@@ -53,7 +53,7 @@ function refForMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: 
   return propertyRef;
 }
 
-function refForStorage<V>(hostObject: ShadowStorage, key: StateKey, initialValue: V): Ref<V> {
+function refForStorage<V>(hostObject: Storage, key: StateKey, initialValue: V): Ref<V> {
   const ref: Ref<V> = {
     get current() {
       return hostObject.get(key) as V;
