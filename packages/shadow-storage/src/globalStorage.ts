@@ -1,8 +1,13 @@
-import { shadowStorageFor } from './shadowStorageFor.js';
+import { getOrCreateGlobalStorage } from './internal/getOrCreateGlobalStorage.js';
 
 /**
- * Get or create a storage {@link Map} at `globalThis[Symbol.for('@w5s/shadow-storage')]`.
+ * Get or create a storage {@link Map} at `globalThis[Symbol.for('w5s.globalStorage')]`.
  * This storage is persistent through hot module reload and shared across modules.
+ *
+ * ```text
+ * globalThis
+ *   [Symbol.for('w5s.globalStorage')]: Map<any, any>;// <- globalStorage
+ * ```
  *
  * @example
  * ```typescript
@@ -13,4 +18,4 @@ import { shadowStorageFor } from './shadowStorageFor.js';
  * globalStorage.get();// ['foo', 'bar']
  * ```
  */
-export const globalStorage = shadowStorageFor(globalThis);
+export const globalStorage = getOrCreateGlobalStorage(globalThis);
