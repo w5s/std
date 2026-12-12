@@ -1,7 +1,5 @@
 import { globalStorage } from './globalStorage.js';
-import { shadowStorageGetterFor } from './shadowStorageGetterFor.js';
-
-const getGlobalValue = shadowStorageGetterFor(globalStorage);
+import { getOrInsertComputed } from './internal/getOrInsertComputed.js';
 
 /**
  * Return a new global value from {@link globalStorage} if not previously set.
@@ -16,5 +14,5 @@ const getGlobalValue = shadowStorageGetterFor(globalStorage);
  * @param initialValue the value initializer
  */
 export function globalFor<Value>(key: unknown, initialValue: () => Value): Value {
-  return getGlobalValue(key, initialValue);
+  return getOrInsertComputed(globalStorage, key, initialValue);
 }

@@ -4,6 +4,7 @@ import { ShadowStorage } from '@w5s/shadow-storage';
 
 import type { StateKey } from './StateKey.js';
 
+import { getOrInsertComputed } from './internal/getOrInsertComputed.js';
 import { registry } from './internal/registry.js';
 
 /**
@@ -11,7 +12,6 @@ import { registry } from './internal/registry.js';
  *
  * @example
  * ```typescript
- * const globalStorage = shadowStorageFor(globalThis);
  * const counterRef = refFor<number>(globalStorage, 'counter', 1);
  * // globalStorage == Map { counter => 1 }
  *
@@ -28,18 +28,10 @@ export function refFor<V>(
   key: StateKey,
   initialValue: V,
 ): Ref<V> {
-  let hostRegistry = registry.get(hostObject);
-  if (hostRegistry === undefined) {
-    hostRegistry = new Map<StateKey, Ref<unknown>>();
-    registry.set(hostObject, hostRegistry);
-  }
-  let returnValue: Ref<any> | undefined = hostRegistry.get(key);
-  if (returnValue === undefined) {
-    returnValue = ShadowStorage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue);
-    hostRegistry.set(key, returnValue);
-  }
-  // eslint-disable-next-line ts/no-unsafe-return
-  return returnValue;
+  const hostRegistry = getOrInsertComputed(registry, hostObject, () => new Map<StateKey, Ref<unknown>>());
+
+  return getOrInsertComputed(hostRegistry, key, () =>
+    ShadowStorage.hasInstance(hostObject) ? refForStorage(hostObject, key, initialValue) : refForMap(hostObject, key, initialValue));
 }
 
 function refForMap<T>(ref: Ref<Record<string | symbol, unknown>>, propertyName: StateKey, initialValue: T): Ref<T> {

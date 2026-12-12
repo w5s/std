@@ -19,10 +19,9 @@ npm install @w5s/application
 <!-- The below code snippet is automatically added from ./example/usage.ts -->
 ```ts
 import { refFor } from '@w5s/application';
-import { shadowStorageFor } from '@w5s/shadow-storage';
+import { globalStorage } from '@w5s/shadow-storage';
 
 export function main(): void {
-  const globalStorage = shadowStorageFor(globalThis);
   const counterRef = refFor(globalStorage, 'counter', 1);
 
   counterRef.current += 1;

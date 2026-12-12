@@ -1,6 +1,4 @@
-import { globalStorage, shadowStorageFor } from '@w5s/shadow-storage';
-
-export const moduleStorage = shadowStorageFor({});
+import { globalStorage } from '@w5s/shadow-storage';
 
 export function main(): void {
   const key = Symbol('someId');

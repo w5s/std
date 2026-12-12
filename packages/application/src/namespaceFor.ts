@@ -1,6 +1,6 @@
 import type { Ref } from '@w5s/core/Ref';
 
-import { shadowStorageFor } from '@w5s/shadow-storage';
+import { globalStorage } from '@w5s/shadow-storage';
 
 import type { Meta } from './meta.js';
 import type { State } from './State.js';
@@ -28,5 +28,5 @@ export function namespaceFor(
   store?: Ref<State>,
 ): Ref<State> {
   const initialState = Object.freeze({});
-  return refFor(store ?? shadowStorageFor(globalThis), meta.name, initialState);
+  return refFor(store ?? globalStorage, meta.name, initialState);
 }

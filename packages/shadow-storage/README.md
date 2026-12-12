@@ -21,23 +21,19 @@ npm install @w5s/shadow-storage
 <!-- AUTO-GENERATED-CONTENT:START (CODE:src=./example/usage.ts) -->
 <!-- The below code snippet is automatically added from ./example/usage.ts -->
 ```ts
-import { globalStorage, shadowStorageFor } from '@w5s/shadow-storage';
-
-// globalStorage == shadowStorageFor(globalThis);
-// => the globalStorage is the same even after hot module reload
+import { globalStorage } from '@w5s/shadow-storage';
 
 export function main(): void {
-  const counterSymbol = Symbol('counter');
+  const key = Symbol('someId');
 
   function nextId() {
-    const id = (globalStorage.get(counterSymbol) as number) ?? 0;
-    globalStorage.set(counterSymbol, id + 1);
+    const id = (globalStorage.get(key) as number) ?? 0;
+    globalStorage.set(key, id + 1);
     return id;
   }
 
   console.log(nextId()); // 0
   console.log(nextId()); // 1
-  // # hot module reload
   console.log(nextId()); // 2
 }
 ```

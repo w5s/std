@@ -13,7 +13,6 @@ describe('index', () => {
         'meta',
         'ShadowStorage',
         'shadowStorageFor',
-        'shadowStorageGetterFor',
       ]),
     );
   });
