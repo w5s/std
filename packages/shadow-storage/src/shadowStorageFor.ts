@@ -1,19 +1,23 @@
-import { $shadowStorage } from './$shadowStorage.js';
+import { mapGetOrInsertComputed } from './internal/mapGetOrInsertComputed.js';
+import { shadowStorageRegistry } from './internal/shadowStorageRegistry.js';
 import { Storage } from './Storage.js';
 
 /**
- * Get or create a map object storage for `hostObject`
+ * Get or create a map object storage for `hostObject`.
+ *
+ * The shadow storage has the following properties:
+ *   ✓ Does not mutate the host object. (Can be used of frozen objects)
+ *   ✓ Does not expose the storage on the host object. (JSON.stringify safe)
+ *   ✓ Compatible with hot module reload (HMR)
  *
  * @example
  * ```typescript
  * const object = {};
- * const objectStorage = shadowStorageFor(object);// returns object[$shadowStorage] or set if it doesn't exist;
- *
+ * const objectStorage = shadowStorageFor(object);// returns Storage instance
+ * shadowStorageFor(object);// === objectStorage;
  * ```
  * @param hostObject the object hosting the storage
  */
 export function shadowStorageFor(hostObject: object): Storage {
-  const target = hostObject as Record<string | symbol, unknown>;
-
-  return (target[$shadowStorage] as Storage | undefined) ?? (target[$shadowStorage] = Storage.create());
+  return mapGetOrInsertComputed(shadowStorageRegistry, hostObject, Storage.create);
 }

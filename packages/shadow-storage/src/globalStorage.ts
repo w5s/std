@@ -1,4 +1,6 @@
-import { getOrCreateGlobalStorage } from './internal/getOrCreateGlobalStorage.js';
+import { $globalStorage } from './$globalStorage.js';
+import { objectGetOrInsertComputed } from './internal/objectGetOrInsertComputed.js';
+import { Storage } from './Storage.js';
 
 /**
  * Get or create a storage {@link Map} at `globalThis[Symbol.for('w5s.globalStorage')]`.
@@ -18,4 +20,4 @@ import { getOrCreateGlobalStorage } from './internal/getOrCreateGlobalStorage.js
  * globalStorage.get();// ['foo', 'bar']
  * ```
  */
-export const globalStorage = getOrCreateGlobalStorage(globalThis);
+export const globalStorage = objectGetOrInsertComputed(globalThis, $globalStorage, () => Storage.create());

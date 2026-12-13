@@ -12,7 +12,7 @@ export const Storage = {
    *
    * @returns A new instance of Storage
    */
-  create(): Storage {
+  create(this: void): Storage {
     return new Map<unknown, unknown>();
   },
 

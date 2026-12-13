@@ -8,7 +8,6 @@ describe('index', () => {
       // Public API
       new Set([
         '$globalStorage',
-        '$shadowStorage',
         'globalFor',
         'globalStorage',
         'meta',

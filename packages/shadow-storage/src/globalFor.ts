@@ -1,5 +1,5 @@
 import { globalStorage } from './globalStorage.js';
-import { getOrInsertComputed } from './internal/getOrInsertComputed.js';
+import { mapGetOrInsertComputed } from './internal/mapGetOrInsertComputed.js';
 
 /**
  * Return a new global value from {@link globalStorage} if not previously set.
@@ -14,5 +14,5 @@ import { getOrInsertComputed } from './internal/getOrInsertComputed.js';
  * @param initialValue the value initializer
  */
 export function globalFor<Value>(key: unknown, initialValue: () => Value): Value {
-  return getOrInsertComputed(globalStorage, key, initialValue);
+  return mapGetOrInsertComputed(globalStorage, key, initialValue);
 }

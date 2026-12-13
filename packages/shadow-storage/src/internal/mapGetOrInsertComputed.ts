@@ -5,7 +5,7 @@ interface MapLike {
   set(key: unknown, value: unknown): void;
 }
 
-export const getOrInsertComputed: <K, V>(map: MapLike, key: K, compute: () => V) => V =
+export const mapGetOrInsertComputed: <K, V>(map: MapLike, key: K, compute: () => V) => V =
   // eslint-disable-next-line ts/unbound-method
   Boolean(Map.prototype.getOrInsertComputed)
     ? (
