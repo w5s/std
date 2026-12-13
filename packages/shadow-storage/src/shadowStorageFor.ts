@@ -3,10 +3,10 @@ import { shadowStorageRegistry } from './internal/shadowStorageRegistry.js';
 import { Storage } from './Storage.js';
 
 /**
- * Get or create a map object storage for `hostObject`.
+ * Get or create a {@link Storage} for `hostObject`.
  *
  * The shadow storage has the following properties:
- *   ✓ Does not mutate the host object. (Can be used of frozen objects)
+ *   ✓ Does not mutate the host object. (Can be used with frozen objects)
  *   ✓ Does not expose the storage on the host object. (JSON.stringify safe)
  *   ✓ Compatible with hot module reload (HMR)
  *
@@ -15,6 +15,7 @@ import { Storage } from './Storage.js';
  * const object = {};
  * const objectStorage = shadowStorageFor(object);// returns Storage instance
  * shadowStorageFor(object);// === objectStorage;
+ * // object is still {}
  * ```
  * @param hostObject the object hosting the storage
  */

@@ -5,7 +5,7 @@
 [![NPM Version][package-version-svg]][package-url]
 [![License][license-image]][license-url]
 
-Attach a `Map` storage to any host object (e.g. `globalThis`) through a well-known symbol (`$shadowStorage`).
+Expose shared `Map`-compatible storage values through `globalStorage` or `shadowStorageFor`.
 Values survive hot module reload and are shared across modules and package copies.
 
 ## Installation

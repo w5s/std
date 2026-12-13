@@ -3,7 +3,7 @@ import { mapGetOrInsertComputed } from './internal/mapGetOrInsertComputed.js';
 
 /**
  * Return a new global value from {@link globalStorage} if not previously set.
- * This is handful when using hot module reload.
+ * This is handy when using hot module reload.
  *
  * @example
  * ```typescript
