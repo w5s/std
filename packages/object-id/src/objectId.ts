@@ -1,5 +1,6 @@
 import type { ObjectLike, Tag } from '@w5s/core-type';
 
+import { nextId } from './internal/nextId.js';
 import { state } from './internal/state.js';
 
 /**
@@ -27,11 +28,10 @@ export type ObjectIdParameter = ObjectLike;
 export function objectId(objectLike: ObjectIdParameter): ObjectId {
   const id = state.refs.get(objectLike);
   if (id === undefined) {
-    const nextId = state.currentId;
-    state.currentId = (nextId + 1) as ObjectId;
-    state.refs.set(objectLike, nextId);
+    const newId = nextId();
+    state.refs.set(objectLike, newId);
 
-    return nextId;
+    return newId;
   }
 
   return id;
