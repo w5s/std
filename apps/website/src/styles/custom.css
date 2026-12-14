@@ -1,0 +1,25 @@
+:root {
+  --sl-color-accent-low: #0c5e68;
+  --sl-color-accent: #1497a5;
+  --sl-color-accent-high: #a1dbe4;
+  --sl-font: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #a1dbe4;
+  --sl-color-accent: #0f6f7c;
+  --sl-color-accent-high: #0c5e68;
+}
+
+[data-has-hero] h1 {
+  background: linear-gradient(135deg, #1497a5 25%, #de7c8a 75%);
+  background-clip: text;
+  color: transparent;
+}
+
+.feature-image {
+  display: block;
+  width: 7rem;
+  height: 7rem;
+  margin: 0 auto 1rem;
+}

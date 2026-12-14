@@ -1,0 +1,66 @@
+---
+title: W5S Standard Library
+description: A collection of type safe, functional style packages for building great applications and libraries.
+template: splash
+hero:
+  tagline: A collection of type safe, functional style packages for building great applications and libraries
+  actions:
+    - text: Get started
+      link: ./docs/getting-started/introduction/
+      icon: right-arrow
+    - text: API reference
+      link: ./api/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+export const assetBase = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+<CardGrid>
+  <Card title="Standardized">
+    <img className="feature-image" src={`${assetBase}/img/stripes.svg`} alt="" />
+
+    Standardized code and conventions for high productivity.
+
+    - Inspired by industry-grade technologies (Rust, Ocaml)
+    - Self explanatory names, (almost) no abbreviations
+    - Smooth tool integration and testability
+  </Card>
+  <Card title="Simple">
+    <img className="feature-image" src={`${assetBase}/img/circle.svg`} alt="" />
+
+    Functional programming, done simple.
+
+    - No OOP: Plain Javascript object
+    - Pragmatic FP: pure but never obscure
+    - Explicit and deterministic API
+  </Card>
+  <Card title="Stable">
+    <img className="feature-image" src={`${assetBase}/img/infinity.svg`} alt="" />
+
+    Fight framework obsolescence!
+
+    - Loose coupling between packages
+    - Designed for maintainable applications
+    - Harmonize frontend/backend practices
+  </Card>
+  <Card title="Safe">
+    <img className="feature-image" src={`${assetBase}/img/jewel.svg`} alt="" />
+
+    One ambitious goal: 0 bug in production.
+
+    - Strict and type safe
+    - Battle tested
+    - No external NPM runtime dependencies
+  </Card>
+  <Card title="Slim">
+    <img className="feature-image" src={`${assetBase}/img/feather.svg`} alt="" />
+
+    Because CI performances and environment matters.
+
+    - Lean yet highly composable API
+    - Low bundle size enforced by [size-limit](https://www.npmjs.com/package/size-limit)
+    - Pick only the needed `@w5s` packages
+  </Card>
+</CardGrid>
