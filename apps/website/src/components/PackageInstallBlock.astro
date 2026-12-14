@@ -1,0 +1,15 @@
+---
+import { TabItem, Tabs } from '@astrojs/starlight/components';
+
+interface Props {
+  packageName: string;
+}
+
+const { packageName } = Astro.props;
+---
+
+<Tabs syncKey="package-manager">
+  <TabItem label="yarn"><pre><code>{`yarn add ${packageName}`}</code></pre></TabItem>
+  <TabItem label="pnpm"><pre><code>{`pnpm add ${packageName}`}</code></pre></TabItem>
+  <TabItem label="npm"><pre><code>{`npm install ${packageName}`}</code></pre></TabItem>
+</Tabs>
