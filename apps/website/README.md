@@ -18,3 +18,8 @@ website's workspace dependencies ensure their builds run first; update them
 when the set of public packages changes. TypeDoc package configuration remains
 in each package's `typedoc.json`. API pages are grouped by module, so URLs from
 the previous Docusaurus site may differ.
+
+The site preserves legacy symbol anchors and redirects the old per-symbol
+pages. TypeDoc source links use the repository's `main` branch, including in
+Git worktrees. Cross-package TypeDoc link mappings are configured in
+`astro.config.mjs`.

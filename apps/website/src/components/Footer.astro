@@ -1,0 +1,22 @@
+---
+import StarlightFooter from '@astrojs/starlight/components/Footer.astro';
+
+const home = Astro.locals.starlightRoute.siteTitleHref.replace(/\/?$/, '/');
+---
+
+<StarlightFooter />
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    <div><strong>Docs</strong><a href={`${home}docs/category/getting-started/`}>Tutorial</a></div>
+    <div><strong>Community</strong><a href="https://stackoverflow.com/questions/tagged/w5s">Stack Overflow</a></div>
+    <div><strong>More</strong><a href={`${home}blog/`}>Blog</a><a href="https://github.com/w5s/std">GitHub</a></div>
+  </nav>
+  <p>Copyright © {new Date().getFullYear()} Julien Polo.</p>
+</footer>
+
+<style>
+  .site-footer { margin-top: 3rem; padding: 2rem 0; border-top: 1px solid var(--sl-color-hairline); }
+  nav { display: flex; flex-wrap: wrap; gap: 2rem 5rem; }
+  nav div { display: flex; flex-direction: column; gap: 0.5rem; }
+  p { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+</style>
