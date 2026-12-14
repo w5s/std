@@ -1,41 +1,20 @@
 # Website
 
-This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
+The documentation site uses [Astro Starlight](https://starlight.astro.build/) and
+[starlight-typedoc](https://starlight-typedoc.vercel.app/).
 
-## Installation
-
-```sh
-$ pnpm install
-```
-
-## Local Development
+From the repository root, build the site and its workspace dependencies:
 
 ```sh
-$ pnpm start
+pnpm exec turbo run build --filter=@w5s/website
 ```
 
-This command starts a local development server and opens up a browser window. Most changes are reflected live without having to restart the server.
+Run `pnpm --filter @w5s/website start` to start the development server after
+building the documented packages. The static site is generated in `dist/` and
+deployed to GitHub Pages under `/std/`.
 
-## Build
-
-```sh
-$ pnpm build
-```
-
-This command generates static content into the `build` directory and can be served using any static contents hosting service.
-
-## Deployment
-
-Using SSH:
-
-```sh
-$ USE_SSH=true pnpm deploy
-```
-
-Not using SSH:
-
-```sh
-$ GIT_USER=<Your GitHub username> pnpm deploy
-```
-
-If you are using GitHub pages for hosting, this command is a convenient way to build the website and push to the `gh-pages` branch.
+The API reference is generated from non-private packages in `packages/`. The
+website's workspace dependencies ensure their builds run first; update them
+when the set of public packages changes. TypeDoc package configuration remains
+in each package's `typedoc.json`. API pages are grouped by module, so URLs from
+the previous Docusaurus site may differ.

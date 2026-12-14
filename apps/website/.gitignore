@@ -3,9 +3,12 @@
 
 # Production
 /build
+/dist
 
 # Generated files
 .docusaurus
+.astro
+/src/content/docs/api
 .cache-loader
 
 # Misc
