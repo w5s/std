@@ -13,6 +13,7 @@
     "build/astro": "astro build",
     "clean": "managed-script",
     "clean/astro": "rm -rf dist .astro src/content/docs/api",
+    "dev": "astro dev",
     "format": "managed-script",
     "format/src": "eslint . --fix",
     "lint": "managed-script",
@@ -21,7 +22,7 @@
     "spellcheck": "cspell --no-progress '**'",
     "start": "astro dev",
     "test": "managed-script",
-    "test/website": "pnpm run build/astro && vitest run test/website.test.mjs"
+    "test/website": "vitest run test/website.test.mjs"
   },
   "browserslist": {
     "production": [
