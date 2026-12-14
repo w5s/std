@@ -37,6 +37,7 @@
       "dependsOn": ["^build"],
       "outputs": [".eslintcache"]
     },
+    "prepare": {},
     "//#lint:root": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"],
