@@ -21,6 +21,9 @@
       "env": ["COVERAGE"],
       "outputs": ["coverage/**"]
     },
+    "@w5s/website#test": {
+      "dependsOn": ["build", "^build"]
+    },
     "//#test:root": {
       "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"],
       "env": ["COVERAGE"],
