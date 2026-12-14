@@ -2,12 +2,14 @@ import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { readdirSync, readFileSync } from 'node:fs';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import starlightTypeDoc, { typeDocSidebarGroup } from 'starlight-typedoc';
 
 const packagesDirectory = fileURLToPath(new URL('../../packages/', import.meta.url));
 const websiteDirectory = path.dirname(fileURLToPath(import.meta.url));
+const projectDirectory = fileURLToPath(new URL('../../', import.meta.url));
 const packages = readdirSync(packagesDirectory, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .filter((entry) => {
@@ -37,12 +39,50 @@ const redirects = Object.fromEntries(
   ]),
 );
 
+function legacyApiAnchors() {
+  // The old API used case-sensitive symbol names as fragment identifiers.
+  async function addAnchors(directory) {
+    const entries = await readdir(directory, { withFileTypes: true });
+    await Promise.all(entries.map(async (entry) => {
+      const file = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        await addAnchors(file);
+      } else if (entry.name.endsWith('.md')) {
+        const markdown = await readFile(file, 'utf8');
+        let inApi = false;
+        const updated = markdown.replaceAll(/^(## .+|### [\w$]+(?:\(\))?)$/gm, (heading) => {
+          if (heading.startsWith('## ')) {
+            inApi = /^## (Interfaces|Type Aliases|Variables|Functions|Classes|Namespaces|Enumerations)$/.test(heading);
+            return heading;
+          }
+          const name = heading.slice(4).replace(/\(\)$/, '');
+          return !inApi || name === name.toLowerCase() ? heading : `<span id="${name}"></span>\n\n${heading}`;
+        });
+        if (updated !== markdown) await writeFile(file, updated);
+      }
+    }));
+  }
+  return {
+    hooks: {
+      async 'config:setup'({ astroConfig, command }) {
+        if (command === 'preview' || command === 'sync') return;
+        await addAnchors(path.join(fileURLToPath(astroConfig.srcDir), 'content/docs/api'));
+      },
+    },
+    name: 'legacy-api-anchors',
+  };
+}
+
 export default defineConfig({
   base: '/std',
   integrations: [
     react(),
     starlight({
+      components: { Footer: './src/components/Footer.astro', Header: './src/components/Header.astro' },
+      customCss: ['./src/styles/custom.css'],
       description: 'A collection of type safe, functional style packages for building great applications and libraries',
+      editLink: { baseUrl: 'https://github.com/w5s/std/edit/main/apps/website/' },
+      favicon: '/img/favicon.ico',
       locales: {
         fr: { label: 'Français', lang: 'fr' },
         root: { label: 'English', lang: 'en' },
@@ -58,11 +98,23 @@ export default defineConfig({
             excludeScopesInPaths: true,
             gitRevision: 'main',
             mergeReadme: true,
-            packageOptions: { gitRevision: 'main' },
+            packageOptions: {
+              basePath: projectDirectory,
+              disableGit: true,
+              displayBasePath: projectDirectory,
+              externalSymbolLinkMappings: {
+                '@w5s/core-type': {
+                  ObjectLike: '/std/api/core-type/#objectlike',
+                },
+              },
+              gitRevision: 'main',
+              sourceLinkTemplate: 'https://github.com/w5s/std/blob/{gitRevision}/{path}#L{line}',
+            },
             readme: './api-readme.md',
             router: 'module',
           },
         }),
+        legacyApiAnchors(),
       ],
       sidebar: [
         { items: [{ autogenerate: { directory: 'docs' } }], label: 'Guides' },
