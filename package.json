@@ -20,7 +20,7 @@
     "code-analysis": ":",
     "configure": "npm run mrm -- configure",
     "coverage": ":",
-    "develop": ":",
+    "dev": "turbo run dev",
     "docs": "node markdown.mjs && turbo run docs && pnpm --filter @w5s/website run start",
     "format": "managed-script",
     "format/packages": "turbo run format format:root --continue",

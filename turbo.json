@@ -40,7 +40,7 @@
     "//#clean:root": {
       "cache": false
     },
-    "develop": {
+    "dev": {
       "persistent": true,
       "cache": false
     },
