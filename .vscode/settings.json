@@ -28,5 +28,36 @@
   ],
   "chat.tools.terminal.autoApprove": {
     "pnpm": true
+  },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.turbo": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/coverage/**": true,
+    "**/.turbo/**": true,
+    "**/playwright-report/**": true,
+    "**/test-results/**": true,
+    "**/blob-report/**": true,
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.worktrees/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/coverage": true,
+    "**/.turbo": true,
+    "**/playwright-report": true,
+    "**/test-results": true,
+    "**/blob-report": true,
+    "**/pnpm-lock.yaml": true,
+    "**/apps/api/drizzle": true,
+    "**/.pnpm-store": true,
+    "**/.worktrees": true
   }
 }
