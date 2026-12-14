@@ -1,5 +1,12 @@
 {
-  "$schema": "https://turborepo.org/schema.json",
+  "$schema": "https://turbo.build/schema.json",
+  "globalEnv": ["ASDF_*", "CI", "DATABASE_URL", "NODE_ENV"],
+  "globalDependencies": [
+    ".tool-versions",
+    "tsconfig.settings.json",
+    "**/.env.*local",
+    ".env"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
@@ -7,32 +14,48 @@
       "outputs": ["dist/**", "build/**", ".next/**", "!.next/cache/**"]
     },
     "//#build:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["build", "^build"],
+      "env": ["COVERAGE"],
+      "outputs": ["coverage/**"]
     },
     "//#test:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"],
+      "env": ["COVERAGE"],
+      "outputs": ["coverage/**"]
     },
-    "lint": {},
+    "typecheck": {
+      "dependsOn": ["build", "^build"]
+    },
+    "//#typecheck:root": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"]
+    },
+    "lint": {
+      "dependsOn": ["^build"],
+      "outputs": [".eslintcache"]
+    },
     "//#lint:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"],
+      "outputs": [".eslintcache"]
     },
-    "prepare": {},
-    "format": {},
+    "format": {
+      "dependsOn": ["^build"]
+    },
     "//#format:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"]
     },
-    "docs": {
-      "cache": false
-    },
+    "docs": {},
     "//#docs:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"]
     },
     "spellcheck": {},
     "//#spellcheck:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"]
     },
     "clean": {
       "cache": false
@@ -41,24 +64,11 @@
       "cache": false
     },
     "dev": {
-      "persistent": true,
-      "cache": false
+      "cache": false,
+      "persistent": true
     },
     "size-limit": {
       "dependsOn": ["build"]
-    },
-    "typecheck": {
-      "dependsOn": ["^build"]
-    },
-    "//#typecheck:root": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*", "!apps/**", "!packages/**"]
     }
-  },
-  "globalDependencies": [
-    ".tool-versions",
-    "tsconfig.settings.json",
-    "**/.env.*local",
-    ".env"
-  ],
-  "globalEnv": ["ASDF_*", "CI", "DATABASE_URL", "NODE_ENV"]
+  }
 }
