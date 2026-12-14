@@ -29,10 +29,34 @@ test('keeps similarly named storage symbols distinct and linked', async () => {
   assert.match(page, /href="\/std\/api\/shadow-storage\/#globalstorage-1"/);
 });
 
+test('links API definitions to repository source in a linked worktree', async () => {
+  const page = await readFile(path.join(website, 'dist/api/object-id/index.html'), 'utf8');
+  assert.match(page, /href="https:\/\/github\.com\/w5s\/std\/blob\/main\/packages\/object-id\/src\/objectId\.ts#L\d+"/);
+  assert.ok(page.includes('href="/std/api/core-type/#objectlike"'));
+});
+
+test('preserves case-sensitive legacy API anchors', async () => {
+  const core = await readFile(path.join(website, 'dist/api/core-type/index.html'), 'utf8');
+  const object = await readFile(path.join(website, 'dist/api/object-id/index.html'), 'utf8');
+  const storage = await readFile(path.join(website, 'dist/api/shadow-storage/index.html'), 'utf8');
+  for (const anchor of ['AnyFunction', 'ObjectLike', 'JSONValue', 'WritableKeys']) {
+    assert.ok(core.includes(`id="${anchor}"`), `Missing legacy anchor ${anchor}`);
+  }
+  assert.ok(object.includes('id="ObjectId"'));
+  assert.ok(storage.includes('id="$globalStorage"'));
+  assert.ok(storage.includes('id="globalStorage"'));
+});
+
 test('builds guide and translated API routes under the configured base', async () => {
   const home = await readFile(path.join(website, 'dist/index.html'), 'utf8');
+  const frenchHome = await readFile(path.join(website, 'dist/fr/index.html'), 'utf8');
   assert.ok(home.includes('href="./docs/getting-started/introduction/"'));
   assert.ok(home.includes('href="./api/"'));
+  assert.ok(home.includes('src="/std/img/stripes.svg"'));
+  assert.ok(home.includes('href="/std/docs/category/getting-started/"'));
+  assert.ok(home.includes('href="/std/blog/"'));
+  assert.ok(frenchHome.includes('href="/std/fr/docs/category/getting-started/"'));
+  assert.ok(home.includes('href="https://github.com/w5s/std/edit/main/apps/website/src/content/docs/index.mdx"'));
   await readFile(path.join(website, 'dist/fr/api/object-id/index.html'), 'utf8');
 });
 
@@ -49,4 +73,21 @@ test('redirects legacy API pages to their corresponding symbols', async () => {
   const frenchRedirect = await readFile(path.join(website, 'dist/fr/api/core-type/interface/Tag/index.html'), 'utf8');
   assert.ok(redirect.includes('url=/std/api/object-id/#objectid-1'));
   assert.ok(frenchRedirect.includes('url=/std/fr/api/core-type/#tag'));
+});
+
+test('preserves guide category pages and links in both locales', async () => {
+  await Promise.all(['', 'fr/'].flatMap((locale) =>
+    ['getting-started', 'packages', 'core', 'error', 'numeric', 'task', 'time'].map(async (category) => {
+      const page = await readFile(path.join(website, 'dist', locale, 'docs/category', category, 'index.html'), 'utf8');
+      assert.match(page, /<main\b/);
+      assert.match(page, /href="\.\.\//);
+    })));
+});
+
+test('preserves blog archive, author and tag routes', async () => {
+  await Promise.all(['', 'fr/'].flatMap((locale) =>
+    ['archive', 'authors', 'tags', 'tags/docusaurus', 'tags/facebook', 'tags/hello'].map(async (route) => {
+      const page = await readFile(path.join(website, 'dist', locale, 'blog', route, 'index.html'), 'utf8');
+      assert.match(page, /<main\b/);
+    })));
 });
