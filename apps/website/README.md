@@ -9,9 +9,11 @@ From the repository root, build the site and its workspace dependencies:
 pnpm exec turbo run build --filter=@w5s/website
 ```
 
-Run `pnpm --filter @w5s/website start` to start the development server after
+Run `pnpm --filter @w5s/website dev` to start the development server after
 building the documented packages. The static site is generated in `dist/` and
 deployed to GitHub Pages under `/std/`.
+
+Run `pnpm exec turbo run test --filter=@w5s/website` to build and test the site.
 
 The API reference is generated from non-private packages in `packages/`. The
 website's workspace dependencies ensure their builds run first; update them
