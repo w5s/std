@@ -97,7 +97,7 @@
     "size-limit": "14.3.0",
     "size-limit-preset-node-lib": "0.5.1",
     "skills": "1.10.1",
-    "tsdown": "0.23.8",
+    "tsdown": "0.23.10",
     "turbo": "2.11.14",
     "typedoc": "0.28.20",
     "typescript": "6.0.3",
