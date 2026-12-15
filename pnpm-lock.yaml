@@ -265,8 +265,8 @@ importers:
         specifier: 1.0.0-alpha.9
         version: 1.0.0-alpha.9
       '@w5s/managed-script-config':
-        specifier: 1.0.0-alpha.8
-        version: 1.0.0-alpha.8(@w5s/managed-script@1.0.0-alpha.9)
+        specifier: 1.0.0-alpha.10
+        version: 1.0.0-alpha.10(@w5s/managed-script@1.0.0-alpha.9)
       '@w5s/tsconfig':
         specifier: 3.3.0
         version: 3.3.0(typescript@6.0.3)
@@ -4424,11 +4424,11 @@ packages:
       prettier:
         optional: true
 
-  '@w5s/managed-script-config@1.0.0-alpha.8':
-    resolution: {integrity: sha512-YNxwA1LLrA9hMjHODO/V3Vm81M7Nt6iOJEuGgznnzzbICvQme8Y/BEbM8v5IOJZMM3Shis3hKP5NV55IO6jJIg==}
+  '@w5s/managed-script-config@1.0.0-alpha.10':
+    resolution: {integrity: sha512-0JDQS5gu0t5lcX2EX+mV5vffpVbUXk1UiH22msL9FPOO9VCjy899URApevBCmN0xvPiz71XX0/9IzyVUOxHrYw==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
-      '@w5s/managed-script': ^1.0.0-alpha.7
+      '@w5s/managed-script': ^1.0.0-alpha.9
 
   '@w5s/managed-script@1.0.0-alpha.9':
     resolution: {integrity: sha512-7TafK5uMppnUBWZey6W1TJwGPNGJ94pZPidqqDddD5LoO3EuFlGJnp+aSZjLJ0KkWaLwrJ7n/juSCDx6XCNO2w==}
@@ -15187,7 +15187,7 @@ snapshots:
       eslint: 10.16.0(jiti@2.7.0)(supports-color@8.1.1)
       lefthook: 2.3.1
 
-  '@w5s/managed-script-config@1.0.0-alpha.8(@w5s/managed-script@1.0.0-alpha.9)':
+  '@w5s/managed-script-config@1.0.0-alpha.10(@w5s/managed-script@1.0.0-alpha.9)':
     dependencies:
       '@w5s/configurator-core': 1.24.1
       '@w5s/managed-script': 1.0.0-alpha.9
