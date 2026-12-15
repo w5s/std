@@ -241,8 +241,8 @@ importers:
         specifier: catalog:dev
         version: 26.6.11
       '@w5s/agent-config':
-        specifier: 1.0.0-alpha.6
-        version: 1.0.0-alpha.6
+        specifier: 1.0.0-alpha.8
+        version: 1.0.0-alpha.8
       '@w5s/commitlint-config':
         specifier: 3.33.1
         version: 3.33.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))
@@ -4240,8 +4240,8 @@ packages:
   '@vscode/codicons@0.0.35':
     resolution: {integrity: sha512-7iiKdA5wHVYSbO7/Mm0hiHD3i4h+9hKUe1O4hISAe/nHhagMwb2ZbFC8jU6d7Cw+JNT2dWXN2j+WHbkhT5/l2w==}
 
-  '@w5s/agent-config@1.0.0-alpha.6':
-    resolution: {integrity: sha512-bY/muaRIDP19OIEU0keefRwcfKBBiS1oJvhGko6G5qhSfc9pOORrVGN7Wwrzrh1f4apMLOhgjlYAzEOs7cdeMw==}
+  '@w5s/agent-config@1.0.0-alpha.8':
+    resolution: {integrity: sha512-O5bkqbwPOvfq9arIOCUwZozJzDled/PYuwdiJII7KHsig/45MjZ5VvBNBxIcBb/PU3wGzPcYsnY1+HF+Yw9DZQ==}
     engines: {node: '>=22.18.0'}
 
   '@w5s/commitlint-config@3.33.1':
@@ -14931,7 +14931,7 @@ snapshots:
 
   '@vscode/codicons@0.0.35': {}
 
-  '@w5s/agent-config@1.0.0-alpha.6': {}
+  '@w5s/agent-config@1.0.0-alpha.8': {}
 
   '@w5s/commitlint-config@3.33.1(@commitlint/cli@21.3.0(conventional-commits-filter@6.0.1)(conventional-commits-parser@7.1.4)(typescript@6.0.3))':
     dependencies:
