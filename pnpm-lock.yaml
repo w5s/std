@@ -268,8 +268,8 @@ importers:
         specifier: 1.0.0-alpha.8
         version: 1.0.0-alpha.8(@w5s/managed-script@1.0.0-alpha.8)
       '@w5s/tsconfig':
-        specifier: 3.2.1
-        version: 3.2.1(typescript@6.0.3)
+        specifier: 3.3.0
+        version: 3.3.0(typescript@6.0.3)
       '@w5s/tsdown-config':
         specifier: 1.19.1
         version: 1.19.1(tsdown@0.23.8(typescript@6.0.3))
@@ -4343,8 +4343,8 @@ packages:
       prettier:
         optional: true
 
-  '@w5s/tsconfig@3.2.1':
-    resolution: {integrity: sha512-IKjYKzV9sHM1q20owdfgv4GMHyWKmu72l4efV+3X9y6+O7mcJ6lWqYddzSpWthqN4tdDqCPbmrLs6G8KeXZa+Q==}
+  '@w5s/tsconfig@3.3.0':
+    resolution: {integrity: sha512-IY5ORGuydObOS+21SmEIC4LSQDQrEvxcWHd9ZuCoqdMnRyuJCCO++mGOhA249bHdqrVM8Dhz0izrA4gB7ebAHQ==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       typescript: '>=5.x'
@@ -15041,7 +15041,7 @@ snapshots:
 
   '@w5s/prettier-config@3.30.1': {}
 
-  '@w5s/tsconfig@3.2.1(typescript@6.0.3)':
+  '@w5s/tsconfig@3.3.0(typescript@6.0.3)':
     optionalDependencies:
       typescript: 6.0.3
 
