@@ -14,21 +14,37 @@
       "skillPath": "skills/tsdown/SKILL.md",
       "source": "tsdown",
       "sourceType": "node_modules",
-      "version": "0.23.8"
+      "version": "0.23.10"
     },
     "w5s-using-git-worktrees": {
-      "computedHash": "229abfc8b8be8e727b2e6680a34fd4131da7edd83cc1ed9c43e34edb1454baef",
+      "computedHash": "5f822abb947dcb5af9c18c0038fcce4eef1f632f7c82d1dd92600431ec4411e6",
       "skillPath": "skills/w5s-using-git-worktrees/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.6"
+      "version": "1.0.0-alpha.8"
     },
     "w5s-writing-git-message": {
-      "computedHash": "3f742b734b2380e7de2e8ebcd7b6876b4abef76e57a113b8e585d833ba914a59",
+      "computedHash": "9b598759f2d5c45e90aca7134888141b8051e4c0589e19a5fc64afa5fed5813d",
       "skillPath": "skills/w5s-writing-git-message/SKILL.md",
       "source": "@w5s/agent-config",
       "sourceType": "node_modules",
-      "version": "1.0.0-alpha.6"
+      "version": "1.0.0-alpha.8"
+    },
+    "w5s-writing-git-pull-request": {
+      "computedHash": "c7b40705a9a60d965ddb21931e7856e6c62af6ae3ab397cac37c37725c665364",
+      "skillPath": "skills/w5s-writing-git-pull-request/SKILL.md",
+      "source": "@w5s/agent-config",
+      "sourceType": "node_modules",
+      "version": "1.0.0-alpha.8"
+    },
+    "writing-for-agents": {
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "computedHash": "e79a2476b2417b228922453478d9505a6b9af19f3a412e560728ce62ed3555ca",
+      "ref": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "skillPath": "skills/productivity/writing-for-agents/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "via": "@w5s/agent-config"
     }
   },
   "version": 2
