@@ -100,7 +100,7 @@
     "tsdown": "0.23.10",
     "turbo": "2.11.15",
     "typedoc": "0.28.20",
-    "typescript": "6.0.3",
+    "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
   "packageManager": "pnpm@12.26.0",
