@@ -10,6 +10,7 @@ import { flatMap } from './Iterable/flatMap.js';
 import { from } from './Iterable/from.js';
 import { generate } from './Iterable/generate.js';
 import { hasInstance } from './Iterable/hasInstance.js';
+import { includes } from './Iterable/includes.js';
 import { map } from './Iterable/map.js';
 import { of } from './Iterable/of.js';
 import { reduce } from './Iterable/reduce.js';
@@ -44,6 +45,7 @@ export const Iterable = {
   from,
   generate,
   hasInstance,
+  includes,
   map,
   of,
   reduce,
