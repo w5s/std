@@ -26,11 +26,11 @@ jobs:
       - name: ⬇️ Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: ⚙️ Setup
-        uses: w5s/actions/setup@51cb2049516aeff59c98a01d2757dab33806b609 # main
+        uses: w5s/actions/setup@2a79877cdd63240a234619962ad84614ea2fc68c # main
       - name: 📄 Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: 🔨 Build
-        uses: w5s/actions/task@51cb2049516aeff59c98a01d2757dab33806b609 # main
+        uses: w5s/actions/task@2a79877cdd63240a234619962ad84614ea2fc68c # main
         with:
           task: build
       - name: ⬆️ Upload Pages Artifact
