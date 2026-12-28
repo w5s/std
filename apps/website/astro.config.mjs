@@ -117,7 +117,22 @@ export default defineConfig({
         legacyApiAnchors(),
       ],
       sidebar: [
-        { items: [{ autogenerate: { directory: 'docs' } }], label: 'Guides' },
+        {
+          items: [
+            { items: [{ autogenerate: { directory: 'docs/getting-started' } }], label: 'Getting started' },
+            {
+              items: [
+                { items: [{ autogenerate: { directory: 'docs/packages/error' } }], label: 'Error' },
+                { items: [{ autogenerate: { directory: 'docs/packages/core' } }], label: 'Core' },
+                { items: [{ autogenerate: { directory: 'docs/packages/num' } }], label: 'Numeric' },
+                { items: [{ autogenerate: { directory: 'docs/packages/task' } }], label: 'Task' },
+                { items: [{ autogenerate: { directory: 'docs/packages/time' } }], label: 'Time' },
+              ],
+              label: 'Packages',
+            },
+          ],
+          label: 'Guides',
+        },
         typeDocSidebarGroup,
         { items: [{ autogenerate: { directory: 'blog' } }], label: 'Blog' },
       ],
