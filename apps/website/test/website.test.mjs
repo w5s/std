@@ -84,6 +84,25 @@ test('preserves guide category pages and links in both locales', async () => {
     })));
 });
 
+test('preserves guide sidebar category labels and order in both locales', async () => {
+  await Promise.all(['', 'fr/'].map(async (locale) => {
+    const page = await readFile(path.join(website, 'dist', locale, 'docs/getting-started/introduction/index.html'), 'utf8');
+    const labels = [...page.matchAll(/<span class="group-label"[^>]*><span[^>]*>([^<]+)<\/span>/g)]
+      .map((match) => match[1]);
+    assert.deepEqual(labels.slice(0, 9), [
+      'Guides',
+      'Getting started',
+      'Packages',
+      'Error',
+      'Core',
+      'Numeric',
+      'Task',
+      'Time',
+      'API',
+    ]);
+  }));
+});
+
 test('preserves blog archive, author and tag routes', async () => {
   await Promise.all(['', 'fr/'].flatMap((locale) =>
     ['archive', 'authors', 'tags', 'tags/docusaurus', 'tags/facebook', 'tags/hello'].map(async (route) => {

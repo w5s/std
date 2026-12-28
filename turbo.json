@@ -43,6 +43,7 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*", "!packages/**", "!apps/**"],
       "outputs": [".eslintcache"]
     },
+    "prepare": {},
     "format": {
       "dependsOn": ["^build"]
     },
