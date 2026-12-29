@@ -22,6 +22,27 @@ test('generates API pages for every public workspace package', async () => {
   }));
 });
 
+test('links package overviews and symbols in the API sidebar in both locales', async () => {
+  await Promise.all(['', 'fr/'].map(async (locale) => {
+    const page = await readFile(path.join(website, 'dist', locale, 'api/index.html'), 'utf8');
+    const sidebar = page.match(/<nav class="sidebar[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(sidebar);
+    await Promise.all([
+      ['core-type', ['AnyFunction', 'ObjectLike', 'assertType']],
+      ['object-id', ['ObjectId', 'objectId', 'meta']],
+      ['shadow-storage', ['$globalStorage', 'globalStorage', 'globalFor']],
+    ].map(async ([name, symbols]) => {
+      const target = await readFile(path.join(website, 'dist', locale, 'api', name, 'index.html'), 'utf8');
+      assert.ok(sidebar.includes(`href="/std/${locale}api/${name}/"`));
+      for (const symbol of symbols) {
+        assert.ok(sidebar.includes(`href="/std/${locale}api/${name}/#${symbol}"`), `Missing sidebar link ${name}#${symbol}`);
+        assert.ok(target.includes(`id="${symbol}"`), `Missing target ${name}#${symbol}`);
+      }
+    }));
+    assert.ok(sidebar.includes(`href="/std/${locale}api/shadow-storage/namespaces/storage/"`));
+  }));
+});
+
 test('keeps similarly named storage symbols distinct and linked', async () => {
   const page = await readFile(path.join(website, 'dist/api/shadow-storage/index.html'), 'utf8');
   assert.match(page, /id="globalstorage">\$globalStorage/);
