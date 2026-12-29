@@ -60,6 +60,34 @@ test('builds guide and translated API routes under the configured base', async (
   await readFile(path.join(website, 'dist/fr/api/object-id/index.html'), 'utf8');
 });
 
+test('renders all homepage principles with their images and lists', async () => {
+  const home = await readFile(path.join(website, 'dist/index.html'), 'utf8');
+  const features = [...home.matchAll(/<article class="homepage-feature">([\s\S]*?)<\/article>/g)];
+  assert.equal(features.length, 5);
+  for (const [index, [title, image]] of [
+    ['Standardized', 'stripes'],
+    ['Simple', 'circle'],
+    ['Stable', 'infinity'],
+    ['Safe', 'jewel'],
+    ['Slim', 'feather'],
+  ].entries()) {
+    const feature = features[index][1];
+    assert.ok(feature.includes(`src="/std/img/${image}.svg"`));
+    assert.ok(feature.indexOf('<img') < feature.indexOf(`<h2>${title}</h2>`));
+    assert.equal([...feature.matchAll(/<li>/g)].length, 3);
+  }
+});
+
+test('uses the logo without repeating the site title visually', async () => {
+  await Promise.all(['', 'fr/'].map(async (locale) => {
+    const home = await readFile(path.join(website, 'dist', locale, 'index.html'), 'utf8');
+    const siteTitle = home.match(/<a href="[^"]+" class="site-title sl-flex"[^>]*>([\s\S]*?)<\/a>/);
+    assert.ok(siteTitle);
+    assert.match(siteTitle[1], /<img[^>]*\salt(?:=""|(?=\s|>))/);
+    assert.match(siteTitle[1], /<span class="sr-only"[^>]*>W5S Standard Library<\/span>/);
+  }));
+});
+
 test('provides synchronized package-manager tabs on installation guides', async () => {
   const page = await readFile(path.join(website, 'dist/docs/packages/error/overview/index.html'), 'utf8');
   assert.match(page, /data-sync-key="package-manager"/);

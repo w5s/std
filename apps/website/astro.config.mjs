@@ -87,7 +87,7 @@ export default defineConfig({
         fr: { label: 'Français', lang: 'fr' },
         root: { label: 'English', lang: 'en' },
       },
-      logo: { alt: 'W5S standard library', src: './static/img/logo.svg' },
+      logo: { alt: '', replacesTitle: true, src: './static/img/logo.svg' },
       plugins: [
         starlightTypeDoc({
           entryPoints: packages,
