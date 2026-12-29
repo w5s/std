@@ -1,7 +1,7 @@
 import react from '@astrojs/react';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +39,71 @@ const redirects = Object.fromEntries(
   ]),
 );
 
+function apiSymbolSidebar() {
+  return {
+    hooks: {
+      async 'config:setup'({ astroConfig, command, config, updateConfig }) {
+        if (command === 'preview' || command === 'sync') return;
+
+        const apiDirectory = path.join(fileURLToPath(astroConfig.srcDir), 'content/docs/api');
+        const packageItems = new Map(await Promise.all(packages.map(async (directory) => {
+          const manifest = JSON.parse(await readFile(path.join(directory, 'package.json'), 'utf8'));
+          const packageName = path.basename(directory);
+          const packagePath = `/api/${packageName}/`;
+          const flatPage = path.join(apiDirectory, `${packageName}.md`);
+          const page = await readFile(existsSync(flatPage) ? flatPage : path.join(apiDirectory, packageName, 'index.md'), 'utf8');
+          const groups = [];
+          let currentGroup;
+          let fence;
+          for (const line of page.split('\n')) {
+            const fenceMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+            if (fenceMatch) {
+              if (!fence) fence = fenceMatch[1];
+              else if (fenceMatch[1][0] === fence[0] && fenceMatch[1].length >= fence.length) fence = undefined;
+              continue;
+            }
+            if (fence) continue;
+            const section = line.match(/^## (Interfaces|Type Aliases|Variables|Functions|Classes|Enumerations)$/);
+            if (section) {
+              currentGroup = { collapsed: true, items: [], label: section[1] };
+              groups.push(currentGroup);
+            } else if (line.startsWith('## ')) {
+              currentGroup = undefined;
+            } else if (currentGroup) {
+              const symbol = line.match(/^### ([\w$]+)(?:\(\))?$/);
+              if (symbol) currentGroup.items.push({ label: symbol[1], link: `${packagePath}#${symbol[1]}` });
+            }
+          }
+          return [manifest.name, { groups: groups.filter((group) => group.items.length), packagePath }];
+        })));
+
+        updateConfig({
+          sidebar: config.sidebar.map((item) => {
+            if (!('items' in item) || item.label !== 'API') return item;
+            return {
+              ...item,
+              items: item.items.map((group) => {
+                if (!('items' in group) || !packageItems.has(group.label)) return group;
+                const { groups, packagePath } = packageItems.get(group.label);
+                const hasOverview = group.items.some((entry) => 'link' in entry && entry.link === packagePath);
+                return {
+                  ...group,
+                  items: [
+                    ...(hasOverview ? [] : [{ label: 'Overview', link: packagePath }]),
+                    ...group.items,
+                    ...groups,
+                  ],
+                };
+              }),
+            };
+          }),
+        });
+      },
+    },
+    name: 'api-symbol-sidebar',
+  };
+}
+
 function legacyApiAnchors() {
   // The old API used case-sensitive symbol names as fragment identifiers.
   async function addAnchors(directory) {
@@ -56,7 +121,9 @@ function legacyApiAnchors() {
             return heading;
           }
           const name = heading.slice(4).replace(/\(\)$/, '');
-          return !inApi || name === name.toLowerCase() ? heading : `<span id="${name}"></span>\n\n${heading}`;
+          return !inApi || (name === name.toLowerCase() && !name.includes('$'))
+            ? heading
+            : `<span id="${name}"></span>\n\n${heading}`;
         });
         if (updated !== markdown) await writeFile(file, updated);
       }
@@ -115,6 +182,7 @@ export default defineConfig({
           },
         }),
         legacyApiAnchors(),
+        apiSymbolSidebar(),
       ],
       sidebar: [
         {
