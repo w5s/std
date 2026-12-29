@@ -11,15 +11,123 @@
   --sl-color-accent-high: #0c5e68;
 }
 
+.sl-link-button.primary {
+  background-color: #1497a5;
+  border-color: #1497a5;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sl-link-button.primary:hover {
+  background-color: #128894;
+  border-color: #128894;
+  color: #fff;
+}
+
+:root[data-theme='dark'] .sl-link-button.primary {
+  background-color: #28ccdd;
+  border-color: #28ccdd;
+  color: #000;
+}
+
+:root[data-theme='dark'] .sl-link-button.primary:hover {
+  background-color: #21b6c3;
+  border-color: #21b6c3;
+  color: #000;
+}
+
 [data-has-hero] h1 {
   background: linear-gradient(135deg, #1497a5 25%, #de7c8a 75%);
   background-clip: text;
   color: transparent;
 }
 
+[data-has-hero] main > .content-panel {
+  padding-top: 0;
+}
+
+[data-has-hero] .hero {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+}
+
+[data-has-hero] .hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--sl-color-bg-nav);
+  box-shadow: 0 0 0 100vmax var(--sl-color-bg-nav);
+  clip-path: inset(0 -100vmax);
+  content: "";
+}
+
+[data-has-hero] .hero .stack {
+  grid-column: 1 / -1;
+}
+
+[data-has-hero] .hero .stack,
+[data-has-hero] .hero .copy,
+[data-has-hero] .hero .actions {
+  align-items: center;
+  justify-content: center;
+}
+
+.homepage-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem 0;
+  margin: 3rem 0;
+}
+
+.homepage-features > .homepage-feature {
+  flex: 0 0 100%;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.homepage-feature h2 {
+  margin: 0 0 1rem;
+  font-size: var(--sl-text-xl);
+}
+
+.homepage-feature h2::first-letter {
+  color: var(--sl-color-text-accent);
+}
+
+.homepage-feature ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-style: italic;
+}
+
+.homepage-feature li + li {
+  margin-top: 0;
+}
+
+.homepage-feature li::before {
+  content: "✓ ";
+}
+
 .feature-image {
   display: block;
-  width: 7rem;
-  height: 7rem;
+  width: 180px;
+  height: 180px;
   margin: 0 auto 1rem;
+}
+
+@media (min-width: 40rem) {
+  .homepage-features > .homepage-feature {
+    flex-basis: 50%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .homepage-features > .homepage-feature {
+    flex-basis: 33.333333%;
+  }
 }

@@ -13,54 +13,62 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
-
 export const assetBase = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-<CardGrid>
-  <Card title="Standardized">
+<section className="homepage-features" aria-label="Our principles">
+  <article className="homepage-feature">
     <img className="feature-image" src={`${assetBase}/img/stripes.svg`} alt="" />
+
+    <h2>Standardized</h2>
 
     Standardized code and conventions for high productivity.
 
     - Inspired by industry-grade technologies (Rust, Ocaml)
     - Self explanatory names, (almost) no abbreviations
     - Smooth tool integration and testability
-  </Card>
-  <Card title="Simple">
+  </article>
+  <article className="homepage-feature">
     <img className="feature-image" src={`${assetBase}/img/circle.svg`} alt="" />
+
+    <h2>Simple</h2>
 
     Functional programming, done simple.
 
     - No OOP: Plain Javascript object
     - Pragmatic FP: pure but never obscure
     - Explicit and deterministic API
-  </Card>
-  <Card title="Stable">
+  </article>
+  <article className="homepage-feature">
     <img className="feature-image" src={`${assetBase}/img/infinity.svg`} alt="" />
+
+    <h2>Stable</h2>
 
     Fight framework obsolescence!
 
     - Loose coupling between packages
     - Designed for maintainable applications
     - Harmonize frontend/backend practices
-  </Card>
-  <Card title="Safe">
+  </article>
+  <article className="homepage-feature">
     <img className="feature-image" src={`${assetBase}/img/jewel.svg`} alt="" />
+
+    <h2>Safe</h2>
 
     One ambitious goal: 0 bug in production.
 
     - Strict and type safe
     - Battle tested
     - No external NPM runtime dependencies
-  </Card>
-  <Card title="Slim">
+  </article>
+  <article className="homepage-feature">
     <img className="feature-image" src={`${assetBase}/img/feather.svg`} alt="" />
+
+    <h2>Slim</h2>
 
     Because CI performances and environment matters.
 
     - Lean yet highly composable API
     - Low bundle size enforced by [size-limit](https://www.npmjs.com/package/size-limit)
     - Pick only the needed `@w5s` packages
-  </Card>
-</CardGrid>
+  </article>
+</section>
