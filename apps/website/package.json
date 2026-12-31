@@ -52,7 +52,7 @@
     "@w5s/core-type": "workspace:*",
     "@w5s/object-id": "workspace:*",
     "@w5s/shadow-storage": "workspace:*",
-    "typescript": "6.0.3"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=22.23.4"
